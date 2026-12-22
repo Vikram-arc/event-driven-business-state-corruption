@@ -1,0 +1,1585 @@
+{
+  "trial-manifest.json": {
+    "run_id": "str",
+    "customer_id": "str",
+    "scenario": "str",
+    "phase": "str",
+    "parameters": {
+      "quantity": "int",
+      "unit_price": "str",
+      "monetary_delta": "str",
+      "quantity_delta": "int",
+      "application_revision": "str"
+    },
+    "campaign_id": "NoneType",
+    "protocol_sha256": "NoneType",
+    "formal_analysis_eligible": "bool",
+    "created_at": "str"
+  },
+  "final-summary.json": {
+    "executor_version": "str",
+    "run_id": "str",
+    "scenario": "str",
+    "phase": "str",
+    "parameters": {
+      "quantity": "int",
+      "unit_price": "str",
+      "monetary_delta": "str",
+      "quantity_delta": "int",
+      "application_revision": "str"
+    },
+    "order_id": "str",
+    "submission_outcome": "str",
+    "fault_activation": "str",
+    "activation_details": {
+      "activation_version": "str",
+      "source_attribution_available": "bool",
+      "scenario": "str",
+      "order_id": "str",
+      "collection_complete": "bool",
+      "records": {
+        "type": "array",
+        "item_schema": {
+          "scenario": "str",
+          "order_id": "str",
+          "field": "str",
+          "before": "str",
+          "after": "str",
+          "service": "str"
+        }
+      },
+      "matching_records": {
+        "type": "array",
+        "item_schema": {
+          "scenario": "str",
+          "order_id": "str",
+          "field": "str",
+          "before": "str",
+          "after": "str",
+          "service": "str"
+        }
+      },
+      "unexpected_records": {
+        "type": "array",
+        "item_schema": null
+      },
+      "status": "str",
+      "collection_errors": {
+        "type": "array",
+        "item_schema": null
+      },
+      "log_history_completeness_verified": "bool"
+    },
+    "stock_isolation": {
+      "isolation_version": "str",
+      "verified": "bool",
+      "target_order_id": "str",
+      "new_orders": {
+        "type": "array",
+        "item_schema": "str"
+      },
+      "removed_orders": {
+        "type": "array",
+        "item_schema": null
+      },
+      "changed_orders": {
+        "type": "array",
+        "item_schema": null
+      },
+      "pending_before": {
+        "type": "array",
+        "item_schema": null
+      },
+      "unrelated_reservations_unchanged": "bool",
+      "reasons": {
+        "type": "array",
+        "item_schema": null
+      },
+      "scope": "str"
+    },
+    "collection": {
+      "collection_version": "str",
+      "collectors": {
+        "operational": {
+          "status": "str",
+          "error": "NoneType",
+          "elapsed_seconds": "float"
+        },
+        "state": {
+          "status": "str",
+          "error": "NoneType",
+          "elapsed_seconds": "float"
+        },
+        "events": {
+          "status": "str",
+          "error": "NoneType",
+          "elapsed_seconds": "float"
+        },
+        "trace": {
+          "status": "str",
+          "error": "NoneType",
+          "elapsed_seconds": "float"
+        }
+      },
+      "all_collectors_completed": "bool"
+    },
+    "evaluation": {
+      "adapter_version": "str",
+      "kafka_integrity": {
+        "integrity_version": "str",
+        "verified": "bool",
+        "record_count": "int",
+        "reported_record_count": "int",
+        "partition_count": "int",
+        "duplicate_offsets": "int",
+        "payload_hash_mismatches": "int",
+        "offset_gaps": "int",
+        "reasons": {
+          "type": "array",
+          "item_schema": null
+        }
+      },
+      "run_id": "str",
+      "scenario": "str",
+      "order_id": "str",
+      "phase": "str",
+      "expected_outcome": "str",
+      "intent_provenance": {
+        "intent_ready": "bool",
+        "checks": {
+          "preparation_journal_matches": "bool",
+          "run_id_matches": "bool",
+          "trial_id_matches": "bool",
+          "customer_matches": "bool",
+          "request_hash_matches": "bool",
+          "submission_accepted": "bool",
+          "http_status_matches": "bool",
+          "order_id_matches": "bool"
+        }
+      },
+      "evidence_loading": {
+        "loader_version": "str",
+        "sources": {
+          "intent": {
+            "path": "str",
+            "status": "str",
+            "size_bytes": "int",
+            "sha256": "str",
+            "error": "NoneType",
+            "load_elapsed_ns": "int"
+          },
+          "state": {
+            "path": "str",
+            "status": "str",
+            "size_bytes": "int",
+            "sha256": "str",
+            "error": "NoneType",
+            "load_elapsed_ns": "int"
+          },
+          "events": {
+            "path": "str",
+            "status": "str",
+            "size_bytes": "int",
+            "sha256": "str",
+            "error": "NoneType",
+            "load_elapsed_ns": "int"
+          },
+          "kafka_summary": {
+            "path": "str",
+            "status": "str",
+            "size_bytes": "int",
+            "sha256": "str",
+            "error": "NoneType",
+            "load_elapsed_ns": "int"
+          },
+          "kafka_boundaries": {
+            "path": "str",
+            "status": "str",
+            "size_bytes": "int",
+            "sha256": "str",
+            "error": "NoneType",
+            "load_elapsed_ns": "int"
+          },
+          "operational_before": {
+            "path": "str",
+            "status": "str",
+            "size_bytes": "int",
+            "sha256": "str",
+            "error": "NoneType",
+            "load_elapsed_ns": "int"
+          },
+          "operational_after": {
+            "path": "str",
+            "status": "str",
+            "size_bytes": "int",
+            "sha256": "str",
+            "error": "NoneType",
+            "load_elapsed_ns": "int"
+          },
+          "trace": {
+            "path": "str",
+            "status": "str",
+            "size_bytes": "int",
+            "sha256": "str",
+            "error": "NoneType",
+            "load_elapsed_ns": "int"
+          },
+          "stock_before": {
+            "path": "str",
+            "status": "str",
+            "size_bytes": "int",
+            "sha256": "str",
+            "error": "NoneType",
+            "load_elapsed_ns": "int"
+          },
+          "stock_after": {
+            "path": "str",
+            "status": "str",
+            "size_bytes": "int",
+            "sha256": "str",
+            "error": "NoneType",
+            "load_elapsed_ns": "int"
+          }
+        },
+        "all_sources_loaded": "bool",
+        "total_loaded_bytes": "int"
+      },
+      "evidence_sizes": {
+        "D1": {
+          "available_sources": {
+            "type": "array",
+            "item_schema": {
+              "source": "str",
+              "size_bytes": "int"
+            }
+          },
+          "missing_sources": {
+            "type": "array",
+            "item_schema": null
+          },
+          "total_available_bytes": "int",
+          "complete": "bool",
+          "measurement_scope": "str"
+        },
+        "D2": {
+          "available_sources": {
+            "type": "array",
+            "item_schema": {
+              "source": "str",
+              "size_bytes": "int"
+            }
+          },
+          "missing_sources": {
+            "type": "array",
+            "item_schema": null
+          },
+          "total_available_bytes": "int",
+          "complete": "bool",
+          "measurement_scope": "str"
+        },
+        "D3": {
+          "available_sources": {
+            "type": "array",
+            "item_schema": {
+              "source": "str",
+              "size_bytes": "int"
+            }
+          },
+          "missing_sources": {
+            "type": "array",
+            "item_schema": null
+          },
+          "total_available_bytes": "int",
+          "complete": "bool",
+          "measurement_scope": "str"
+        },
+        "D4": {
+          "available_sources": {
+            "type": "array",
+            "item_schema": {
+              "source": "str",
+              "size_bytes": "int"
+            }
+          },
+          "missing_sources": {
+            "type": "array",
+            "item_schema": null
+          },
+          "total_available_bytes": "int",
+          "complete": "bool",
+          "measurement_scope": "str"
+        },
+        "D5": {
+          "available_sources": {
+            "type": "array",
+            "item_schema": {
+              "source": "str",
+              "size_bytes": "int"
+            }
+          },
+          "missing_sources": {
+            "type": "array",
+            "item_schema": null
+          },
+          "total_available_bytes": "int",
+          "complete": "bool",
+          "measurement_scope": "str"
+        }
+      },
+      "trace_correlation_error": "NoneType",
+      "target_event_count": "int",
+      "target_event_serialized_bytes": "int",
+      "stock_isolation_assumed": "bool",
+      "formal_analysis_eligible": "bool",
+      "evaluation_version": "str",
+      "evidence_quality": {
+        "gate_version": "str",
+        "order_id": "str",
+        "verdict": "str",
+        "state_ready": "bool",
+        "events_ready": "bool",
+        "state_gaps": {
+          "type": "array",
+          "item_schema": null
+        },
+        "event_gaps": {
+          "type": "array",
+          "item_schema": null
+        },
+        "reasons": {
+          "type": "array",
+          "item_schema": null
+        },
+        "record_counts": {
+          "orders": "int",
+          "order_items": "int",
+          "payments": "int",
+          "reservations": "int",
+          "shipments": "int"
+        },
+        "event_counts": {
+          "InventoryReserved": "int",
+          "OrderCreated": "int",
+          "PaymentAuthorized": "int",
+          "OrderShipped": "int"
+        },
+        "scope": "str"
+      },
+      "evidence_readiness": {
+        "counters": "bool",
+        "traces": "bool",
+        "state": "bool",
+        "events": "bool",
+        "intent": "bool"
+      },
+      "operational_components": {
+        "counters": {
+          "detector": "str",
+          "verdict": "str",
+          "alerts": {
+            "type": "array",
+            "item_schema": null
+          },
+          "coverage_gaps": {
+            "type": "array",
+            "item_schema": null
+          },
+          "observations": {
+            "http_requests_increase": "str",
+            "producer_errors_increase": "str",
+            "listener_requests_increase": "str",
+            "template_requests_increase": "str",
+            "dlt_offset_increase": "int"
+          },
+          "scope": "str",
+          "trace_error_check": "str"
+        },
+        "trace": {
+          "order_id": "str",
+          "trace_id": "str",
+          "collected_at": "str",
+          "span_count": "int",
+          "services": {
+            "type": "array",
+            "item_schema": "str"
+          },
+          "missing_services": {
+            "type": "array",
+            "item_schema": null
+          },
+          "error_span_count": "int",
+          "error_spans": {
+            "type": "array",
+            "item_schema": null
+          },
+          "verdict": "str",
+          "raw_trace": {
+            "data": {
+              "type": "array",
+              "item_schema": {
+                "traceID": "str",
+                "spans": {
+                  "type": "array",
+                  "item_schema": {
+                    "traceID": "str",
+                    "spanID": "str",
+                    "operationName": "str",
+                    "references": {
+                      "type": "array",
+                      "item_schema": {
+                        "refType": "str",
+                        "traceID": "str",
+                        "spanID": "str"
+                      }
+                    },
+                    "startTime": "int",
+                    "duration": "int",
+                    "tags": {
+                      "type": "array",
+                      "item_schema": {
+                        "key": "str",
+                        "type": "str",
+                        "value": "str"
+                      }
+                    },
+                    "logs": {
+                      "type": "array",
+                      "item_schema": null
+                    },
+                    "processID": "str",
+                    "warnings": {
+                      "type": "array",
+                      "item_schema": "str"
+                    }
+                  }
+                },
+                "processes": {
+                  "p1": {
+                    "serviceName": "str",
+                    "tags": {
+                      "type": "array",
+                      "item_schema": {
+                        "key": "str",
+                        "type": "str",
+                        "value": "str"
+                      }
+                    }
+                  },
+                  "p2": {
+                    "serviceName": "str",
+                    "tags": {
+                      "type": "array",
+                      "item_schema": {
+                        "key": "str",
+                        "type": "str",
+                        "value": "str"
+                      }
+                    }
+                  },
+                  "p3": {
+                    "serviceName": "str",
+                    "tags": {
+                      "type": "array",
+                      "item_schema": {
+                        "key": "str",
+                        "type": "str",
+                        "value": "str"
+                      }
+                    }
+                  },
+                  "p4": {
+                    "serviceName": "str",
+                    "tags": {
+                      "type": "array",
+                      "item_schema": {
+                        "key": "str",
+                        "type": "str",
+                        "value": "str"
+                      }
+                    }
+                  }
+                },
+                "warnings": "NoneType"
+              }
+            },
+            "total": "int",
+            "limit": "int",
+            "offset": "int",
+            "errors": "NoneType"
+          }
+        }
+      },
+      "detector_results": {
+        "D1": {
+          "detector": "str",
+          "verdict": "str",
+          "counter_verdict": "str",
+          "trace_verdict": "str",
+          "operational_alerts": {
+            "type": "array",
+            "item_schema": null
+          },
+          "coverage_gaps": {
+            "type": "array",
+            "item_schema": null
+          },
+          "trace_error_count": "int",
+          "missing_trace_services": {
+            "type": "array",
+            "item_schema": null
+          },
+          "scope": "str"
+        },
+        "D2": {
+          "detector": "str",
+          "detector_version": "str",
+          "verdict": "str",
+          "counts": {
+            "PASS": "int",
+            "FAIL": "int",
+            "UNKNOWN": "int"
+          },
+          "checks": {
+            "type": "array",
+            "item_schema": {
+              "id": "str",
+              "expected": "int",
+              "observed": "int",
+              "verdict": "str"
+            }
+          }
+        },
+        "D3": {
+          "detector": "str",
+          "detector_version": "str",
+          "verdict": "str",
+          "counts": {
+            "PASS": "int",
+            "FAIL": "int",
+            "UNKNOWN": "int"
+          },
+          "checks": {
+            "type": "array",
+            "item_schema": {
+              "id": "str",
+              "expected": "int",
+              "observed": "int",
+              "verdict": "str"
+            }
+          },
+          "inferred_outcome": "str"
+        },
+        "D4": {
+          "detector": "str",
+          "detector_version": "str",
+          "verdict": "str",
+          "counts": {
+            "PASS": "int",
+            "FAIL": "int",
+            "UNKNOWN": "int"
+          },
+          "checks": {
+            "type": "array",
+            "item_schema": {
+              "id": "str",
+              "expected": "int",
+              "observed": "int",
+              "verdict": "str"
+            }
+          },
+          "inferred_outcome": "str"
+        },
+        "D5": {
+          "detector": "str",
+          "detector_version": "str",
+          "verdict": "str",
+          "counts": {
+            "PASS": "int",
+            "FAIL": "int",
+            "UNKNOWN": "int"
+          },
+          "checks": {
+            "type": "array",
+            "item_schema": {
+              "id": "str",
+              "expected": "int",
+              "observed": "int",
+              "verdict": "str"
+            }
+          }
+        }
+      },
+      "detector_eligibility": {
+        "D1": {
+          "detector": "str",
+          "eligibility_version": "str",
+          "classification": "str",
+          "required_evidence": {
+            "type": "array",
+            "item_schema": "str"
+          },
+          "available_evidence": {
+            "type": "array",
+            "item_schema": "str"
+          },
+          "missing_evidence": {
+            "type": "array",
+            "item_schema": null
+          },
+          "final_evaluation_due": "bool",
+          "reported_verdict": "str",
+          "effective_verdict": "str",
+          "policy_violation": "bool",
+          "complete_evidence_eligible": "bool"
+        },
+        "D2": {
+          "detector": "str",
+          "eligibility_version": "str",
+          "classification": "str",
+          "required_evidence": {
+            "type": "array",
+            "item_schema": "str"
+          },
+          "available_evidence": {
+            "type": "array",
+            "item_schema": "str"
+          },
+          "missing_evidence": {
+            "type": "array",
+            "item_schema": null
+          },
+          "final_evaluation_due": "bool",
+          "reported_verdict": "str",
+          "effective_verdict": "str",
+          "policy_violation": "bool",
+          "complete_evidence_eligible": "bool"
+        },
+        "D3": {
+          "detector": "str",
+          "eligibility_version": "str",
+          "classification": "str",
+          "required_evidence": {
+            "type": "array",
+            "item_schema": "str"
+          },
+          "available_evidence": {
+            "type": "array",
+            "item_schema": "str"
+          },
+          "missing_evidence": {
+            "type": "array",
+            "item_schema": null
+          },
+          "final_evaluation_due": "bool",
+          "reported_verdict": "str",
+          "effective_verdict": "str",
+          "policy_violation": "bool",
+          "complete_evidence_eligible": "bool"
+        },
+        "D4": {
+          "detector": "str",
+          "eligibility_version": "str",
+          "classification": "str",
+          "required_evidence": {
+            "type": "array",
+            "item_schema": "str"
+          },
+          "available_evidence": {
+            "type": "array",
+            "item_schema": "str"
+          },
+          "missing_evidence": {
+            "type": "array",
+            "item_schema": null
+          },
+          "final_evaluation_due": "bool",
+          "reported_verdict": "str",
+          "effective_verdict": "str",
+          "policy_violation": "bool",
+          "complete_evidence_eligible": "bool"
+        },
+        "D5": {
+          "detector": "str",
+          "eligibility_version": "str",
+          "classification": "str",
+          "required_evidence": {
+            "type": "array",
+            "item_schema": "str"
+          },
+          "available_evidence": {
+            "type": "array",
+            "item_schema": "str"
+          },
+          "missing_evidence": {
+            "type": "array",
+            "item_schema": null
+          },
+          "final_evaluation_due": "bool",
+          "reported_verdict": "str",
+          "effective_verdict": "str",
+          "policy_violation": "bool",
+          "complete_evidence_eligible": "bool"
+        }
+      },
+      "detector_verdicts": {
+        "D1": "str",
+        "D2": "str",
+        "D3": "str",
+        "D4": "str",
+        "D5": "str"
+      },
+      "oracle": {
+        "oracle_version": "str",
+        "expected_outcome": "str",
+        "final_evaluation_due": "bool",
+        "verdict": "str",
+        "counts": {
+          "PASS": "int",
+          "FAIL": "int",
+          "UNKNOWN": "int"
+        },
+        "checks": {
+          "type": "array",
+          "item_schema": {
+            "id": "str",
+            "description": "str",
+            "expected": "int",
+            "observed": "int",
+            "verdict": "str"
+          }
+        },
+        "scope": "str"
+      },
+      "oracle_verdict": "str",
+      "evaluation_costs": {
+        "D1_COUNTERS": {
+          "wall_time_ns": "int",
+          "cpu_time_ns": "int",
+          "measurement_scope": "str"
+        },
+        "D1_COMBINATION": {
+          "wall_time_ns": "int",
+          "cpu_time_ns": "int",
+          "measurement_scope": "str"
+        },
+        "D2": {
+          "wall_time_ns": "int",
+          "cpu_time_ns": "int",
+          "measurement_scope": "str"
+        },
+        "D3": {
+          "wall_time_ns": "int",
+          "cpu_time_ns": "int",
+          "measurement_scope": "str"
+        },
+        "D4": {
+          "wall_time_ns": "int",
+          "cpu_time_ns": "int",
+          "measurement_scope": "str"
+        },
+        "D5": {
+          "wall_time_ns": "int",
+          "cpu_time_ns": "int",
+          "measurement_scope": "str"
+        },
+        "ORACLE": {
+          "wall_time_ns": "int",
+          "cpu_time_ns": "int",
+          "measurement_scope": "str"
+        }
+      },
+      "evaluation_errors": {},
+      "final_evaluation_due": "bool"
+    },
+    "validity": {
+      "classification_version": "str",
+      "inputs": {
+        "environment_valid": "bool",
+        "intent_verified": "bool",
+        "submission_outcome": "str",
+        "observation_completed": "bool",
+        "fault_activation": "str",
+        "oracle_verdict": "str",
+        "detector_evidence_complete": "bool",
+        "protocol_deviation": "bool"
+      },
+      "execution_valid": "bool",
+      "oracle_resolved": "bool",
+      "disposition": "str",
+      "flags": {
+        "type": "array",
+        "item_schema": null
+      },
+      "retain_attempt": "bool",
+      "ground_truth_eligible": "bool"
+    },
+    "execution_error": "NoneType",
+    "restoration_required": "bool",
+    "restoration_verified": "bool",
+    "readiness_execution_completed": "bool",
+    "formal_analysis_eligible": "bool"
+  },
+  "evaluation-summary-v3.json": {
+    "adapter_version": "str",
+    "kafka_integrity": {
+      "integrity_version": "str",
+      "verified": "bool",
+      "record_count": "int",
+      "reported_record_count": "int",
+      "partition_count": "int",
+      "duplicate_offsets": "int",
+      "payload_hash_mismatches": "int",
+      "offset_gaps": "int",
+      "reasons": {
+        "type": "array",
+        "item_schema": null
+      }
+    },
+    "run_id": "str",
+    "scenario": "str",
+    "order_id": "str",
+    "phase": "str",
+    "expected_outcome": "str",
+    "intent_provenance": {
+      "intent_ready": "bool",
+      "checks": {
+        "preparation_journal_matches": "bool",
+        "run_id_matches": "bool",
+        "trial_id_matches": "bool",
+        "customer_matches": "bool",
+        "request_hash_matches": "bool",
+        "submission_accepted": "bool",
+        "http_status_matches": "bool",
+        "order_id_matches": "bool"
+      }
+    },
+    "evidence_loading": {
+      "loader_version": "str",
+      "sources": {
+        "intent": {
+          "path": "str",
+          "status": "str",
+          "size_bytes": "int",
+          "sha256": "str",
+          "error": "NoneType",
+          "load_elapsed_ns": "int"
+        },
+        "state": {
+          "path": "str",
+          "status": "str",
+          "size_bytes": "int",
+          "sha256": "str",
+          "error": "NoneType",
+          "load_elapsed_ns": "int"
+        },
+        "events": {
+          "path": "str",
+          "status": "str",
+          "size_bytes": "int",
+          "sha256": "str",
+          "error": "NoneType",
+          "load_elapsed_ns": "int"
+        },
+        "kafka_summary": {
+          "path": "str",
+          "status": "str",
+          "size_bytes": "int",
+          "sha256": "str",
+          "error": "NoneType",
+          "load_elapsed_ns": "int"
+        },
+        "kafka_boundaries": {
+          "path": "str",
+          "status": "str",
+          "size_bytes": "int",
+          "sha256": "str",
+          "error": "NoneType",
+          "load_elapsed_ns": "int"
+        },
+        "operational_before": {
+          "path": "str",
+          "status": "str",
+          "size_bytes": "int",
+          "sha256": "str",
+          "error": "NoneType",
+          "load_elapsed_ns": "int"
+        },
+        "operational_after": {
+          "path": "str",
+          "status": "str",
+          "size_bytes": "int",
+          "sha256": "str",
+          "error": "NoneType",
+          "load_elapsed_ns": "int"
+        },
+        "trace": {
+          "path": "str",
+          "status": "str",
+          "size_bytes": "int",
+          "sha256": "str",
+          "error": "NoneType",
+          "load_elapsed_ns": "int"
+        },
+        "stock_before": {
+          "path": "str",
+          "status": "str",
+          "size_bytes": "int",
+          "sha256": "str",
+          "error": "NoneType",
+          "load_elapsed_ns": "int"
+        },
+        "stock_after": {
+          "path": "str",
+          "status": "str",
+          "size_bytes": "int",
+          "sha256": "str",
+          "error": "NoneType",
+          "load_elapsed_ns": "int"
+        }
+      },
+      "all_sources_loaded": "bool",
+      "total_loaded_bytes": "int"
+    },
+    "evidence_sizes": {
+      "D1": {
+        "available_sources": {
+          "type": "array",
+          "item_schema": {
+            "source": "str",
+            "size_bytes": "int"
+          }
+        },
+        "missing_sources": {
+          "type": "array",
+          "item_schema": null
+        },
+        "total_available_bytes": "int",
+        "complete": "bool",
+        "measurement_scope": "str"
+      },
+      "D2": {
+        "available_sources": {
+          "type": "array",
+          "item_schema": {
+            "source": "str",
+            "size_bytes": "int"
+          }
+        },
+        "missing_sources": {
+          "type": "array",
+          "item_schema": null
+        },
+        "total_available_bytes": "int",
+        "complete": "bool",
+        "measurement_scope": "str"
+      },
+      "D3": {
+        "available_sources": {
+          "type": "array",
+          "item_schema": {
+            "source": "str",
+            "size_bytes": "int"
+          }
+        },
+        "missing_sources": {
+          "type": "array",
+          "item_schema": null
+        },
+        "total_available_bytes": "int",
+        "complete": "bool",
+        "measurement_scope": "str"
+      },
+      "D4": {
+        "available_sources": {
+          "type": "array",
+          "item_schema": {
+            "source": "str",
+            "size_bytes": "int"
+          }
+        },
+        "missing_sources": {
+          "type": "array",
+          "item_schema": null
+        },
+        "total_available_bytes": "int",
+        "complete": "bool",
+        "measurement_scope": "str"
+      },
+      "D5": {
+        "available_sources": {
+          "type": "array",
+          "item_schema": {
+            "source": "str",
+            "size_bytes": "int"
+          }
+        },
+        "missing_sources": {
+          "type": "array",
+          "item_schema": null
+        },
+        "total_available_bytes": "int",
+        "complete": "bool",
+        "measurement_scope": "str"
+      }
+    },
+    "trace_correlation_error": "NoneType",
+    "target_event_count": "int",
+    "target_event_serialized_bytes": "int",
+    "stock_isolation_assumed": "bool",
+    "formal_analysis_eligible": "bool",
+    "evaluation_version": "str",
+    "evidence_quality": {
+      "gate_version": "str",
+      "order_id": "str",
+      "verdict": "str",
+      "state_ready": "bool",
+      "events_ready": "bool",
+      "state_gaps": {
+        "type": "array",
+        "item_schema": null
+      },
+      "event_gaps": {
+        "type": "array",
+        "item_schema": null
+      },
+      "reasons": {
+        "type": "array",
+        "item_schema": null
+      },
+      "record_counts": {
+        "orders": "int",
+        "order_items": "int",
+        "payments": "int",
+        "reservations": "int",
+        "shipments": "int"
+      },
+      "event_counts": {
+        "InventoryReserved": "int",
+        "OrderCreated": "int",
+        "PaymentAuthorized": "int",
+        "OrderShipped": "int"
+      },
+      "scope": "str"
+    },
+    "evidence_readiness": {
+      "counters": "bool",
+      "traces": "bool",
+      "state": "bool",
+      "events": "bool",
+      "intent": "bool"
+    },
+    "operational_components": {
+      "counters": {
+        "detector": "str",
+        "verdict": "str",
+        "alerts": {
+          "type": "array",
+          "item_schema": null
+        },
+        "coverage_gaps": {
+          "type": "array",
+          "item_schema": null
+        },
+        "observations": {
+          "http_requests_increase": "str",
+          "producer_errors_increase": "str",
+          "listener_requests_increase": "str",
+          "template_requests_increase": "str",
+          "dlt_offset_increase": "int"
+        },
+        "scope": "str",
+        "trace_error_check": "str"
+      },
+      "trace": {
+        "order_id": "str",
+        "trace_id": "str",
+        "collected_at": "str",
+        "span_count": "int",
+        "services": {
+          "type": "array",
+          "item_schema": "str"
+        },
+        "missing_services": {
+          "type": "array",
+          "item_schema": null
+        },
+        "error_span_count": "int",
+        "error_spans": {
+          "type": "array",
+          "item_schema": null
+        },
+        "verdict": "str",
+        "raw_trace": {
+          "data": {
+            "type": "array",
+            "item_schema": {
+              "traceID": "str",
+              "spans": {
+                "type": "array",
+                "item_schema": {
+                  "traceID": "str",
+                  "spanID": "str",
+                  "operationName": "str",
+                  "references": {
+                    "type": "array",
+                    "item_schema": {
+                      "refType": "str",
+                      "traceID": "str",
+                      "spanID": "str"
+                    }
+                  },
+                  "startTime": "int",
+                  "duration": "int",
+                  "tags": {
+                    "type": "array",
+                    "item_schema": {
+                      "key": "str",
+                      "type": "str",
+                      "value": "str"
+                    }
+                  },
+                  "logs": {
+                    "type": "array",
+                    "item_schema": null
+                  },
+                  "processID": "str",
+                  "warnings": {
+                    "type": "array",
+                    "item_schema": "str"
+                  }
+                }
+              },
+              "processes": {
+                "p1": {
+                  "serviceName": "str",
+                  "tags": {
+                    "type": "array",
+                    "item_schema": {
+                      "key": "str",
+                      "type": "str",
+                      "value": "str"
+                    }
+                  }
+                },
+                "p2": {
+                  "serviceName": "str",
+                  "tags": {
+                    "type": "array",
+                    "item_schema": {
+                      "key": "str",
+                      "type": "str",
+                      "value": "str"
+                    }
+                  }
+                },
+                "p3": {
+                  "serviceName": "str",
+                  "tags": {
+                    "type": "array",
+                    "item_schema": {
+                      "key": "str",
+                      "type": "str",
+                      "value": "str"
+                    }
+                  }
+                },
+                "p4": {
+                  "serviceName": "str",
+                  "tags": {
+                    "type": "array",
+                    "item_schema": {
+                      "key": "str",
+                      "type": "str",
+                      "value": "str"
+                    }
+                  }
+                }
+              },
+              "warnings": "NoneType"
+            }
+          },
+          "total": "int",
+          "limit": "int",
+          "offset": "int",
+          "errors": "NoneType"
+        }
+      }
+    },
+    "detector_results": {
+      "D1": {
+        "detector": "str",
+        "verdict": "str",
+        "counter_verdict": "str",
+        "trace_verdict": "str",
+        "operational_alerts": {
+          "type": "array",
+          "item_schema": null
+        },
+        "coverage_gaps": {
+          "type": "array",
+          "item_schema": null
+        },
+        "trace_error_count": "int",
+        "missing_trace_services": {
+          "type": "array",
+          "item_schema": null
+        },
+        "scope": "str"
+      },
+      "D2": {
+        "detector": "str",
+        "detector_version": "str",
+        "verdict": "str",
+        "counts": {
+          "PASS": "int",
+          "FAIL": "int",
+          "UNKNOWN": "int"
+        },
+        "checks": {
+          "type": "array",
+          "item_schema": {
+            "id": "str",
+            "expected": "int",
+            "observed": "int",
+            "verdict": "str"
+          }
+        }
+      },
+      "D3": {
+        "detector": "str",
+        "detector_version": "str",
+        "verdict": "str",
+        "counts": {
+          "PASS": "int",
+          "FAIL": "int",
+          "UNKNOWN": "int"
+        },
+        "checks": {
+          "type": "array",
+          "item_schema": {
+            "id": "str",
+            "expected": "int",
+            "observed": "int",
+            "verdict": "str"
+          }
+        },
+        "inferred_outcome": "str"
+      },
+      "D4": {
+        "detector": "str",
+        "detector_version": "str",
+        "verdict": "str",
+        "counts": {
+          "PASS": "int",
+          "FAIL": "int",
+          "UNKNOWN": "int"
+        },
+        "checks": {
+          "type": "array",
+          "item_schema": {
+            "id": "str",
+            "expected": "int",
+            "observed": "int",
+            "verdict": "str"
+          }
+        },
+        "inferred_outcome": "str"
+      },
+      "D5": {
+        "detector": "str",
+        "detector_version": "str",
+        "verdict": "str",
+        "counts": {
+          "PASS": "int",
+          "FAIL": "int",
+          "UNKNOWN": "int"
+        },
+        "checks": {
+          "type": "array",
+          "item_schema": {
+            "id": "str",
+            "expected": "int",
+            "observed": "int",
+            "verdict": "str"
+          }
+        }
+      }
+    },
+    "detector_eligibility": {
+      "D1": {
+        "detector": "str",
+        "eligibility_version": "str",
+        "classification": "str",
+        "required_evidence": {
+          "type": "array",
+          "item_schema": "str"
+        },
+        "available_evidence": {
+          "type": "array",
+          "item_schema": "str"
+        },
+        "missing_evidence": {
+          "type": "array",
+          "item_schema": null
+        },
+        "final_evaluation_due": "bool",
+        "reported_verdict": "str",
+        "effective_verdict": "str",
+        "policy_violation": "bool",
+        "complete_evidence_eligible": "bool"
+      },
+      "D2": {
+        "detector": "str",
+        "eligibility_version": "str",
+        "classification": "str",
+        "required_evidence": {
+          "type": "array",
+          "item_schema": "str"
+        },
+        "available_evidence": {
+          "type": "array",
+          "item_schema": "str"
+        },
+        "missing_evidence": {
+          "type": "array",
+          "item_schema": null
+        },
+        "final_evaluation_due": "bool",
+        "reported_verdict": "str",
+        "effective_verdict": "str",
+        "policy_violation": "bool",
+        "complete_evidence_eligible": "bool"
+      },
+      "D3": {
+        "detector": "str",
+        "eligibility_version": "str",
+        "classification": "str",
+        "required_evidence": {
+          "type": "array",
+          "item_schema": "str"
+        },
+        "available_evidence": {
+          "type": "array",
+          "item_schema": "str"
+        },
+        "missing_evidence": {
+          "type": "array",
+          "item_schema": null
+        },
+        "final_evaluation_due": "bool",
+        "reported_verdict": "str",
+        "effective_verdict": "str",
+        "policy_violation": "bool",
+        "complete_evidence_eligible": "bool"
+      },
+      "D4": {
+        "detector": "str",
+        "eligibility_version": "str",
+        "classification": "str",
+        "required_evidence": {
+          "type": "array",
+          "item_schema": "str"
+        },
+        "available_evidence": {
+          "type": "array",
+          "item_schema": "str"
+        },
+        "missing_evidence": {
+          "type": "array",
+          "item_schema": null
+        },
+        "final_evaluation_due": "bool",
+        "reported_verdict": "str",
+        "effective_verdict": "str",
+        "policy_violation": "bool",
+        "complete_evidence_eligible": "bool"
+      },
+      "D5": {
+        "detector": "str",
+        "eligibility_version": "str",
+        "classification": "str",
+        "required_evidence": {
+          "type": "array",
+          "item_schema": "str"
+        },
+        "available_evidence": {
+          "type": "array",
+          "item_schema": "str"
+        },
+        "missing_evidence": {
+          "type": "array",
+          "item_schema": null
+        },
+        "final_evaluation_due": "bool",
+        "reported_verdict": "str",
+        "effective_verdict": "str",
+        "policy_violation": "bool",
+        "complete_evidence_eligible": "bool"
+      }
+    },
+    "detector_verdicts": {
+      "D1": "str",
+      "D2": "str",
+      "D3": "str",
+      "D4": "str",
+      "D5": "str"
+    },
+    "oracle": {
+      "oracle_version": "str",
+      "expected_outcome": "str",
+      "final_evaluation_due": "bool",
+      "verdict": "str",
+      "counts": {
+        "PASS": "int",
+        "FAIL": "int",
+        "UNKNOWN": "int"
+      },
+      "checks": {
+        "type": "array",
+        "item_schema": {
+          "id": "str",
+          "description": "str",
+          "expected": "int",
+          "observed": "int",
+          "verdict": "str"
+        }
+      },
+      "scope": "str"
+    },
+    "oracle_verdict": "str",
+    "evaluation_costs": {
+      "D1_COUNTERS": {
+        "wall_time_ns": "int",
+        "cpu_time_ns": "int",
+        "measurement_scope": "str"
+      },
+      "D1_COMBINATION": {
+        "wall_time_ns": "int",
+        "cpu_time_ns": "int",
+        "measurement_scope": "str"
+      },
+      "D2": {
+        "wall_time_ns": "int",
+        "cpu_time_ns": "int",
+        "measurement_scope": "str"
+      },
+      "D3": {
+        "wall_time_ns": "int",
+        "cpu_time_ns": "int",
+        "measurement_scope": "str"
+      },
+      "D4": {
+        "wall_time_ns": "int",
+        "cpu_time_ns": "int",
+        "measurement_scope": "str"
+      },
+      "D5": {
+        "wall_time_ns": "int",
+        "cpu_time_ns": "int",
+        "measurement_scope": "str"
+      },
+      "ORACLE": {
+        "wall_time_ns": "int",
+        "cpu_time_ns": "int",
+        "measurement_scope": "str"
+      }
+    },
+    "evaluation_errors": {},
+    "final_evaluation_due": "bool"
+  },
+  "fault-activation.json": {
+    "activation_version": "str",
+    "source_attribution_available": "bool",
+    "scenario": "str",
+    "order_id": "str",
+    "collection_complete": "bool",
+    "records": {
+      "type": "array",
+      "item_schema": {
+        "scenario": "str",
+        "order_id": "str",
+        "field": "str",
+        "before": "str",
+        "after": "str",
+        "service": "str"
+      }
+    },
+    "matching_records": {
+      "type": "array",
+      "item_schema": {
+        "scenario": "str",
+        "order_id": "str",
+        "field": "str",
+        "before": "str",
+        "after": "str",
+        "service": "str"
+      }
+    },
+    "unexpected_records": {
+      "type": "array",
+      "item_schema": null
+    },
+    "status": "str",
+    "collection_errors": {
+      "type": "array",
+      "item_schema": null
+    },
+    "log_history_completeness_verified": "bool"
+  },
+  "detector-eligibility.json": "NOT PRESENT",
+  "evidence-quality-v2.json": "NOT PRESENT",
+  "observation.json": "NOT PRESENT",
+  "stock-isolation.json": {
+    "isolation_version": "str",
+    "verified": "bool",
+    "target_order_id": "str",
+    "new_orders": {
+      "type": "array",
+      "item_schema": "str"
+    },
+    "removed_orders": {
+      "type": "array",
+      "item_schema": null
+    },
+    "changed_orders": {
+      "type": "array",
+      "item_schema": null
+    },
+    "pending_before": {
+      "type": "array",
+      "item_schema": null
+    },
+    "unrelated_reservations_unchanged": "bool",
+    "reasons": {
+      "type": "array",
+      "item_schema": null
+    },
+    "scope": "str"
+  },
+  "formal-collection-summary.json": {
+    "collection_version": "str",
+    "collectors": {
+      "operational": {
+        "status": "str",
+        "error": "NoneType",
+        "elapsed_seconds": "float"
+      },
+      "state": {
+        "status": "str",
+        "error": "NoneType",
+        "elapsed_seconds": "float"
+      },
+      "events": {
+        "status": "str",
+        "error": "NoneType",
+        "elapsed_seconds": "float"
+      },
+      "trace": {
+        "status": "str",
+        "error": "NoneType",
+        "elapsed_seconds": "float"
+      }
+    },
+    "all_collectors_completed": "bool"
+  }
+}

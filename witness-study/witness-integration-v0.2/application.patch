@@ -1,0 +1,566 @@
+diff --git a/common-messaging/src/main/java/dev/argontechs/ordersaga/messaging/WitnessEffects.java b/common-messaging/src/main/java/dev/argontechs/ordersaga/messaging/WitnessEffects.java
+new file mode 100644
+index 0000000..d009ad7
+--- /dev/null
++++ b/common-messaging/src/main/java/dev/argontechs/ordersaga/messaging/WitnessEffects.java
+@@ -0,0 +1,26 @@
++package dev.argontechs.ordersaga.messaging;
++
++import org.springframework.beans.factory.annotation.Value;
++import org.springframework.stereotype.Component;
++
++/** Opt-in, isolated validation deployment only. No fallback when enabled. */
++@Component
++public final class WitnessEffects {
++    private final WitnessHttpClient client;
++
++    public WitnessEffects(
++            @Value("${research.witness.enabled:false}") boolean enabled,
++            @Value("${research.witness.url:}") String url,
++            @Value("${research.witness.token:}") String token,
++            @Value("${research.witness.ledger-id:}") String ledgerId) {
++        client = enabled ? new WitnessHttpClient(url, token, ledgerId) : null;
++        if (!enabled && (!url.isBlank() || !token.isBlank() || !ledgerId.isBlank()))
++            throw new IllegalArgumentException("Partial witness configuration");
++    }
++
++    public boolean enabled() { return client != null; }
++    public WitnessHttpClient client() {
++        if (!enabled()) throw new IllegalStateException("Witness mode not enabled");
++        return client;
++    }
++}
+diff --git a/common-messaging/src/main/java/dev/argontechs/ordersaga/messaging/WitnessHttpClient.java b/common-messaging/src/main/java/dev/argontechs/ordersaga/messaging/WitnessHttpClient.java
+new file mode 100644
+index 0000000..443cab6
+--- /dev/null
++++ b/common-messaging/src/main/java/dev/argontechs/ordersaga/messaging/WitnessHttpClient.java
+@@ -0,0 +1,156 @@
++package dev.argontechs.ordersaga.messaging;
++
++import java.io.IOException;
++import java.math.BigDecimal;
++import java.net.URI;
++import java.net.http.HttpClient;
++import java.net.http.HttpRequest;
++import java.net.http.HttpResponse;
++import java.nio.charset.StandardCharsets;
++import java.security.MessageDigest;
++import java.security.NoSuchAlgorithmException;
++import java.time.Duration;
++import java.util.HexFormat;
++import java.util.UUID;
++
++/** Local study protocol. The effect authority is outside the service DB.
++ *  A technical error is never translated into a domain success or decline. */
++public final class WitnessHttpClient {
++    private final URI endpoint;
++    private final String token;
++    private final String ledgerId;
++    private final HttpClient http;
++
++    public WitnessHttpClient(String baseUrl, String token, String ledgerId) {
++        URI base = URI.create(baseUrl);
++        if (!("http".equals(base.getScheme()) || "https".equals(base.getScheme()))
++                || base.getHost() == null || base.getUserInfo() != null
++                || base.getQuery() != null || base.getFragment() != null
++                || !(base.getPath().isEmpty() || "/".equals(base.getPath()))) {
++            throw new IllegalArgumentException("Invalid witness base URL");
++        }
++        if (token == null || !token.matches("[A-Za-z0-9_-]{24,128}")) {
++            throw new IllegalArgumentException("Invalid witness token");
++        }
++        this.ledgerId = name(ledgerId);
++        this.token = token;
++        endpoint = base.resolve("/effects");
++        http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3))
++                .followRedirects(HttpClient.Redirect.NEVER).build();
++    }
++
++    private static String name(String value) {
++        if (value == null || !value.matches("[A-Za-z0-9_.:-]{1,128}")) {
++            throw new IllegalArgumentException("Invalid witness identifier");
++        }
++        return value;
++    }
++
++    private static long cents(BigDecimal amount) {
++        long converted = amount.movePointRight(2).longValueExact();
++        if (converted <= 0 || converted > 1_000_000_000_000L)
++            throw new IllegalArgumentException("Invalid witness amount");
++        return converted;
++    }
++
++    private static String sha256(byte[] bytes) {
++        try {
++            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
++        } catch (NoSuchAlgorithmException e) {
++            throw new IllegalStateException("SHA-256 unavailable", e);
++        }
++    }
++
++    private record Effect(String decision, String value) {}
++
++    private static String header(HttpResponse<?> response, String key) {
++        var values = response.headers().allValues(key);
++        if (values.size() != 1) throw new IllegalStateException("Missing/duplicate witness header: " + key);
++        return values.getFirst();
++    }
++
++    private Effect call(String command) {
++        byte[] bytes = command.getBytes(StandardCharsets.UTF_8);
++        var request = HttpRequest.newBuilder(endpoint).timeout(Duration.ofSeconds(20))
++                .header("Authorization", "Bearer " + token)
++                .header("Content-Type", "application/json")
++                .header("X-Witness-Protocol", "effect-1")
++                .header("X-Witness-Ledger", ledgerId)
++                .POST(HttpRequest.BodyPublishers.ofByteArray(bytes)).build();
++        HttpResponse<byte[]> response;
++        try {
++            response = http.send(request, HttpResponse.BodyHandlers.ofByteArray());
++        } catch (InterruptedException e) {
++            Thread.currentThread().interrupt();
++            throw new IllegalStateException("Witness interrupted; reconcile effect outcome", e);
++        } catch (IOException e) {
++            // Do not automatically retry here, or disclose credentials in error messages.
++            throw new IllegalStateException("Witness unavailable; reconcile effect outcome", e);
++        }
++        if (response.statusCode() != 200) {
++            throw new IllegalStateException("Witness HTTP failure: " + response.statusCode());
++        }
++        if (!"effect-1".equals(header(response, "X-Witness-Protocol"))
++                || !ledgerId.equals(header(response, "X-Witness-Ledger"))
++                || !sha256(bytes).equals(header(response, "X-Witness-Command-SHA256"))
++                || !sha256(response.body()).equals(header(response, "X-Witness-Body-SHA256"))
++                || !header(response, "X-Witness-Receipt-SHA256").matches("[0-9a-f]{64}")
++                || !header(response, "X-Witness-Sequence").matches("[1-9][0-9]{0,18}")) {
++            throw new IllegalStateException("Witness receipt binding failed; reconcile effect outcome");
++        }
++        return new Effect(header(response, "X-Witness-Decision"), header(response, "X-Witness-Effect"));
++    }
++
++    private static void applied(Effect effect, long value) {
++        if (!"APPLIED".equals(effect.decision()) || !Long.toString(value).equals(effect.value())) {
++            throw new IllegalStateException("Witness did not apply requested effect");
++        }
++    }
++
++    private Effect money(UUID orderId, String kind, BigDecimal amount) {
++        // Sorted keys and identifiers with a restricted alphabet match backend canonical JSON.
++        return call("{\"amount_cents\":" + cents(amount) + ",\"kind\":\"" + kind
++            + "\",\"operation_id\":\"" + orderId + ":" + kind
++            + "\",\"order_id\":\"" + orderId + "\"}");
++    }
++
++    public boolean authorize(UUID orderId, BigDecimal amount) {
++        applied(money(orderId, "AUTHORIZE", amount), cents(amount));
++        return true;
++    }
++
++    public void refund(UUID orderId, BigDecimal amount) {
++        applied(money(orderId, "REFUND", amount), cents(amount));
++    }
++
++    private Effect stock(UUID orderId, String kind, String productId, int quantity) {
++        if (quantity <= 0) throw new IllegalArgumentException("Invalid witness quantity");
++        name(productId);
++        String operation = name(orderId + ":" + kind + ":" + productId);
++        return call("{\"kind\":\"" + kind + "\",\"operation_id\":\"" + operation
++            + "\",\"order_id\":\"" + orderId + "\",\"product_id\":\"" + productId
++            + "\",\"quantity\":" + quantity + "}");
++    }
++
++    public boolean reserve(UUID orderId, String productId, int quantity) {
++        var effect = stock(orderId, "RESERVE", productId, quantity);
++        if ("REJECTED".equals(effect.decision()) && "INSUFFICIENT_STOCK".equals(effect.value()))
++            return false;
++        applied(effect, quantity);
++        return true;
++    }
++
++    public void release(UUID orderId, String productId, int quantity) {
++        applied(stock(orderId, "RELEASE", productId, quantity), quantity);
++    }
++
++    public boolean ship(UUID orderId) {
++        var result = call("{\"kind\":\"SHIP\",\"operation_id\":\"" + orderId
++                + ":SHIP\",\"order_id\":\"" + orderId + "\"}");
++        if ("APPLIED".equals(result.decision())) {
++            if ("BOOKED".equals(result.value())) return true;
++            if ("FAILED".equals(result.value())) return false;
++        }
++        throw new IllegalStateException("Invalid witness carrier outcome");
++    }
++}
+diff --git a/inventory-service/src/main/java/dev/argontechs/ordersaga/inventory/InventoryService.java b/inventory-service/src/main/java/dev/argontechs/ordersaga/inventory/InventoryService.java
+index dbe885c..f00a737 100644
+--- a/inventory-service/src/main/java/dev/argontechs/ordersaga/inventory/InventoryService.java
++++ b/inventory-service/src/main/java/dev/argontechs/ordersaga/inventory/InventoryService.java
+@@ -2,6 +2,7 @@ package dev.argontechs.ordersaga.inventory;
+ 
+ import dev.argontechs.ordersaga.events.*;
+ import dev.argontechs.ordersaga.messaging.OutboxWriter;
++import dev.argontechs.ordersaga.messaging.WitnessEffects;
+ import jakarta.persistence.EntityManager;
+ import org.springframework.stereotype.Service;
+ import org.springframework.transaction.annotation.Transactional;
+@@ -21,14 +22,16 @@ public class InventoryService {
+     private final EntityManager em;
+     private final OutboxWriter outbox;
+     private final ResearchInventoryFaultInjector faultInjector;
++    private final WitnessEffects witness;
+ 
+     public InventoryService(
+             EntityManager em,
+             OutboxWriter outbox,
+-            ResearchInventoryFaultInjector faultInjector) {
++            ResearchInventoryFaultInjector faultInjector, WitnessEffects witness) {
+         this.em = em;
+         this.outbox = outbox;
+         this.faultInjector = faultInjector;
++        this.witness = witness;
+     }
+ 
+     /** Lock rows in productId order (deadlock avoidance), verify ALL, then apply — so a
+@@ -36,11 +39,24 @@ public class InventoryService {
+     @Transactional
+     public void reserve(UUID orderId, List<OrderItem> items) {
+         var sorted = items.stream().sorted(Comparator.comparing(OrderItem::getProductId)).toList();
++        // The witness study covers one product line per order only.
++        if (witness.enabled() && sorted.size() != 1) {
++            throw new IllegalArgumentException("Witness study requires exactly one product line");
++        }
+         for (var item : sorted) {
+             var available = ((Number) em.createNativeQuery(
+                     "SELECT available FROM stock WHERE product_id = ?1 FOR UPDATE")
+                     .setParameter(1, item.getProductId()).getSingleResult()).intValue();
+-            if (available < item.getQuantity()) {
++            boolean localAvailable = available >= item.getQuantity();
++            boolean reserved = witness.enabled()
++                    ? witness.client().reserve(orderId, item.getProductId(), item.getQuantity())
++                    : localAvailable;
++            if (witness.enabled() && reserved != localAvailable) {
++                // A divergence is a technical failure, not permission to overwrite the
++                // external effect. Any committed receipt remains for reconciliation.
++                throw new IllegalStateException("Witness/local stock projection disagreement");
++            }
++            if (!reserved) {
+                 outbox.write(Topics.INVENTORY, orderId,
+                         new OutOfStock(UUID.randomUUID(), orderId, Instant.now(), item.getProductId()));
+                 return;
+@@ -84,6 +100,15 @@ public class InventoryService {
+             }
+         }
+ 
++        if (witness.enabled()) {
++            if (existingReservations.size() > 1) {
++                throw new IllegalStateException("Witness study requires one reservation per order");
++            }
++            for (var rowObj : existingReservations) {
++                var row = (Object[]) rowObj;
++                witness.client().release(orderId, (String) row[0], ((Number) row[1]).intValue());
++            }
++        }
+         var rows = em.createNativeQuery(
+                 "DELETE FROM reservations WHERE order_id = ?1 RETURNING product_id, quantity")
+                 .setParameter(1, orderId).getResultList();
+diff --git a/inventory-service/src/test/java/dev/argontechs/ordersaga/inventory/WitnessInventoryBoundaryTest.java b/inventory-service/src/test/java/dev/argontechs/ordersaga/inventory/WitnessInventoryBoundaryTest.java
+new file mode 100644
+index 0000000..3ef59a3
+--- /dev/null
++++ b/inventory-service/src/test/java/dev/argontechs/ordersaga/inventory/WitnessInventoryBoundaryTest.java
+@@ -0,0 +1,54 @@
++package dev.argontechs.ordersaga.inventory;
++
++import dev.argontechs.ordersaga.events.*;
++import dev.argontechs.ordersaga.messaging.*;
++import jakarta.persistence.EntityManager;
++import jakarta.persistence.Query;
++import org.junit.jupiter.api.Test;
++import java.util.UUID;
++import java.util.List;
++import java.math.BigDecimal;
++import static org.junit.jupiter.api.Assertions.*;
++import static org.mockito.Mockito.*;
++
++class WitnessInventoryBoundaryTest {
++    @Test
++    void rejectedReserveCannotBeProjectedAsLocalSuccess() {
++        var em = mock(EntityManager.class);
++        var q = mock(Query.class);
++        var outbox = mock(OutboxWriter.class);
++        var witness = mock(WitnessEffects.class);
++        var client = mock(WitnessHttpClient.class);
++        var order = UUID.randomUUID();
++        when(em.createNativeQuery(anyString())).thenReturn(q);
++        when(q.setParameter(1, "P100")).thenReturn(q);
++        when(q.getSingleResult()).thenReturn(10);
++        when(witness.enabled()).thenReturn(true);
++        when(witness.client()).thenReturn(client);
++        when(client.reserve(order, "P100", 5)).thenReturn(false);
++        var inv = new InventoryService(em, outbox,
++                mock(ResearchInventoryFaultInjector.class), witness);
++        assertThrows(IllegalStateException.class, () -> inv.reserve(order,
++                List.of(new OrderItem("P100", 5, new BigDecimal("50.00")))));
++        verify(client).reserve(order, "P100", 5);
++        verify(q, never()).executeUpdate();
++        verifyNoInteractions(outbox);
++    }
++
++    @Test
++    void skippedCompensationDoesNotCallWarehouseOrDeleteReservation() {
++        var em = mock(EntityManager.class);
++        var q = mock(Query.class);
++        var outbox = mock(OutboxWriter.class);
++        var witness = mock(WitnessEffects.class);
++        var fault = mock(ResearchInventoryFaultInjector.class);
++        var order = UUID.randomUUID();
++        when(em.createNativeQuery(anyString())).thenReturn(q);
++        when(q.setParameter(1, order)).thenReturn(q);
++        when(q.getResultList()).thenReturn(java.util.Collections.singletonList(new Object[]{"P100", 4}));
++        when(fault.shouldSkipRelease("P100", 4)).thenReturn(true);
++        new InventoryService(em, outbox, fault, witness).release(order);
++        verifyNoInteractions(witness, outbox);
++        verify(em, never()).createNativeQuery(startsWith("DELETE"));
++    }
++}
+diff --git a/payment-service/src/main/java/dev/argontechs/ordersaga/payment/FakePsp.java b/payment-service/src/main/java/dev/argontechs/ordersaga/payment/FakePsp.java
+index e549c0d..3768a5f 100644
+--- a/payment-service/src/main/java/dev/argontechs/ordersaga/payment/FakePsp.java
++++ b/payment-service/src/main/java/dev/argontechs/ordersaga/payment/FakePsp.java
+@@ -1,6 +1,7 @@
+ package dev.argontechs.ordersaga.payment;
+ 
+ import org.springframework.beans.factory.annotation.Value;
++import dev.argontechs.ordersaga.messaging.WitnessEffects;
+ import org.springframework.stereotype.Component;
+ 
+ import java.math.BigDecimal;
+@@ -14,8 +15,11 @@ public class FakePsp {
+     static final BigDecimal DECLINE_THRESHOLD = new BigDecimal("10000.00");
+     private final double failureRate;
+ 
+-    public FakePsp(@Value("${psp.failure-rate:0.0}") double failureRate) {
++    public FakePsp(@Value("${psp.failure-rate:0.0}") double failureRate, WitnessEffects witness) {
+         this.failureRate = failureRate;
++        if (witness.enabled() && failureRate != 0.0) {
++            throw new IllegalArgumentException("Witness policy replaces local PSP failure rate");
++        }
+     }
+ 
+     public boolean authorize(BigDecimal amount) {
+diff --git a/payment-service/src/main/java/dev/argontechs/ordersaga/payment/PaymentListener.java b/payment-service/src/main/java/dev/argontechs/ordersaga/payment/PaymentListener.java
+index 34b4a6d..32b94fa 100644
+--- a/payment-service/src/main/java/dev/argontechs/ordersaga/payment/PaymentListener.java
++++ b/payment-service/src/main/java/dev/argontechs/ordersaga/payment/PaymentListener.java
+@@ -3,6 +3,7 @@ package dev.argontechs.ordersaga.payment;
+ import dev.argontechs.ordersaga.events.*;
+ import dev.argontechs.ordersaga.messaging.IdempotencyGuard;
+ import dev.argontechs.ordersaga.messaging.OutboxWriter;
++import dev.argontechs.ordersaga.messaging.WitnessEffects;
+ import org.springframework.kafka.annotation.KafkaHandler;
+ import org.springframework.kafka.annotation.KafkaListener;
+ import org.springframework.stereotype.Component;
+@@ -25,15 +26,17 @@ public class PaymentListener {
+     private final OutboxWriter outbox;
+     private final IdempotencyGuard guard;
+     private final ResearchPaymentFaultInjector faultInjector;
++    private final WitnessEffects witness;
+ 
+     public PaymentListener(PaymentRepository payments, FakePsp psp,
+                            OutboxWriter outbox, IdempotencyGuard guard,
+-                           ResearchPaymentFaultInjector faultInjector) {
++                           ResearchPaymentFaultInjector faultInjector, WitnessEffects witness) {
+         this.payments = payments;
+         this.psp = psp;
+         this.outbox = outbox;
+         this.guard = guard;
+         this.faultInjector = faultInjector;
++        this.witness = witness;
+     }
+ 
+     @KafkaHandler
+@@ -53,7 +56,14 @@ public class PaymentListener {
+                 paymentAmount.toPlainString());
+         }
+ 
+-        if (psp.authorize(paymentAmount)) {
++        // The transformed amount crosses the effect boundary unchanged.
++        if (witness.enabled() && paymentAmount.compareTo(FakePsp.DECLINE_THRESHOLD) >= 0) {
++            throw new IllegalArgumentException("Payment outside witness study scope");
++        }
++        boolean authorized = witness.enabled()
++                ? witness.client().authorize(event.getOrderId(), paymentAmount)
++                : psp.authorize(paymentAmount);
++        if (authorized) {
+             payments.save(new Payment(paymentId, event.getOrderId(), paymentAmount, PaymentStatus.AUTHORIZED));
+             outbox.write(Topics.PAYMENTS, event.getOrderId(), new PaymentAuthorized(
+                     UUID.randomUUID(), event.getOrderId(), Instant.now(), paymentId,
+@@ -80,6 +90,9 @@ public class PaymentListener {
+     private void refund(UUID eventId, UUID orderId) {
+         if (!guard.firstTime(eventId)) return;
+         payments.findByOrderId(orderId).ifPresent(payment -> {
++            if (witness.enabled() && payment.getStatus() == PaymentStatus.AUTHORIZED) {
++                witness.client().refund(orderId, payment.getAmount());
++            }
+             if (payment.refund()) {
+                 payments.save(payment);
+                 outbox.write(Topics.PAYMENTS, orderId, new PaymentRefunded(
+diff --git a/payment-service/src/test/java/dev/argontechs/ordersaga/payment/WitnessPaymentBoundaryTest.java b/payment-service/src/test/java/dev/argontechs/ordersaga/payment/WitnessPaymentBoundaryTest.java
+new file mode 100644
+index 0000000..2ca1485
+--- /dev/null
++++ b/payment-service/src/test/java/dev/argontechs/ordersaga/payment/WitnessPaymentBoundaryTest.java
+@@ -0,0 +1,65 @@
++package dev.argontechs.ordersaga.payment;
++
++import dev.argontechs.ordersaga.events.*;
++import dev.argontechs.ordersaga.messaging.*;
++import org.junit.jupiter.api.Test;
++import java.math.BigDecimal;
++import java.time.Instant;
++import java.util.List;
++import java.util.Optional;
++import java.util.UUID;
++import static org.junit.jupiter.api.Assertions.*;
++import static org.mockito.Mockito.*;
++
++class WitnessPaymentBoundaryTest {
++    @Test
++    void actualCorruptedAmountReachesWitnessBeforeLocalProjection() {
++        var payments = mock(PaymentRepository.class);
++        var psp = mock(FakePsp.class);
++        var outbox = mock(OutboxWriter.class);
++        var guard = mock(IdempotencyGuard.class);
++        var fault = mock(ResearchPaymentFaultInjector.class);
++        var witness = mock(WitnessEffects.class);
++        var client = mock(WitnessHttpClient.class);
++        var order = UUID.randomUUID();
++        var event = new OrderCreated(UUID.randomUUID(), order, Instant.now(), "target",
++                List.of(new OrderItem("P100", 2, new BigDecimal("50.00"))), new BigDecimal("100.00"));
++        var amount = new BigDecimal("110.00");
++        when(guard.firstTime(event.getEventId())).thenReturn(true);
++        when(fault.transformAmount("target", event.getTotalAmount())).thenReturn(amount);
++        when(witness.enabled()).thenReturn(true);
++        when(witness.client()).thenReturn(client);
++        when(client.authorize(order, amount)).thenReturn(true);
++        var listener = new PaymentListener(payments, psp, outbox, guard, fault, witness);
++        listener.on(event);
++        var ordered = inOrder(client, payments, outbox);
++        ordered.verify(client).authorize(order, amount);
++        ordered.verify(payments).save(argThat(p -> p.getAmount().equals(amount) && p.getStatus() == PaymentStatus.AUTHORIZED));
++        ordered.verify(outbox).write(eq(Topics.PAYMENTS), eq(order), isA(PaymentAuthorized.class));
++        verifyNoInteractions(psp);
++    }
++
++    @Test
++    void failedRefundCannotProduceLocalRefund() {
++        var payments = mock(PaymentRepository.class);
++        var outbox = mock(OutboxWriter.class);
++        var guard = mock(IdempotencyGuard.class);
++        var witness = mock(WitnessEffects.class);
++        var client = mock(WitnessHttpClient.class);
++        var order = UUID.randomUUID();
++        var event = new ShipmentFailed(UUID.randomUUID(), order, Instant.now(), "carrier unavailable");
++        var amount = new BigDecimal("99.00");
++        var payment = new Payment(UUID.randomUUID(), order, amount, PaymentStatus.AUTHORIZED);
++        when(guard.firstTime(event.getEventId())).thenReturn(true);
++        when(payments.findByOrderId(order)).thenReturn(Optional.of(payment));
++        when(witness.enabled()).thenReturn(true);
++        when(witness.client()).thenReturn(client);
++        doThrow(new IllegalStateException("unavailable")).when(client).refund(order, amount);
++        var listener = new PaymentListener(payments, mock(FakePsp.class), outbox, guard,
++                mock(ResearchPaymentFaultInjector.class), witness);
++        assertThrows(IllegalStateException.class, () -> listener.on(event));
++        assertEquals(PaymentStatus.AUTHORIZED, payment.getStatus());
++        verify(payments, never()).save(any());
++        verifyNoInteractions(outbox);
++    }
++}
+diff --git a/shipping-service/src/main/java/dev/argontechs/ordersaga/shipping/ShippingListener.java b/shipping-service/src/main/java/dev/argontechs/ordersaga/shipping/ShippingListener.java
+index d2be2e2..d9c6f8f 100644
+--- a/shipping-service/src/main/java/dev/argontechs/ordersaga/shipping/ShippingListener.java
++++ b/shipping-service/src/main/java/dev/argontechs/ordersaga/shipping/ShippingListener.java
+@@ -3,6 +3,7 @@ package dev.argontechs.ordersaga.shipping;
+ import dev.argontechs.ordersaga.events.*;
+ import dev.argontechs.ordersaga.messaging.IdempotencyGuard;
+ import dev.argontechs.ordersaga.messaging.OutboxWriter;
++import dev.argontechs.ordersaga.messaging.WitnessEffects;
+ import org.springframework.beans.factory.annotation.Value;
+ import org.springframework.kafka.annotation.KafkaHandler;
+ import org.springframework.kafka.annotation.KafkaListener;
+@@ -21,16 +22,21 @@ public class ShippingListener {
+     private final OutboxWriter outbox;
+     private final IdempotencyGuard guard;
+     private final double failureRate;
++    private final WitnessEffects witness;
+ 
+     @Value("${research.shipping-delay-ms:0}")
+     private long researchDelayMs;
+ 
+     public ShippingListener(ShipmentRepository shipments, OutboxWriter outbox, IdempotencyGuard guard,
+-                            @Value("${shipping.failure-rate:0.0}") double failureRate) {
++                            @Value("${shipping.failure-rate:0.0}") double failureRate, WitnessEffects witness) {
+         this.shipments = shipments;
+         this.outbox = outbox;
+         this.guard = guard;
+         this.failureRate = failureRate;
++        this.witness = witness;
++        if (witness.enabled() && failureRate != 0.0) {
++            throw new IllegalArgumentException("Witness carrier policy replaces local failure rate");
++        }
+     }
+ 
+     @KafkaHandler
+@@ -41,7 +47,10 @@ public class ShippingListener {
+         applyResearchDelay();
+ 
+         var shipmentId = UUID.randomUUID();
+-        if (ThreadLocalRandom.current().nextDouble() >= failureRate) {
++        boolean booked = witness.enabled()
++                ? witness.client().ship(event.getOrderId())
++                : ThreadLocalRandom.current().nextDouble() >= failureRate;
++        if (booked) {
+             shipments.save(new Shipment(shipmentId, event.getOrderId(), ShipmentStatus.CREATED));
+             outbox.write(Topics.SHIPPING, event.getOrderId(),
+                     new OrderShipped(UUID.randomUUID(), event.getOrderId(), Instant.now(), shipmentId));
+diff --git a/shipping-service/src/test/java/dev/argontechs/ordersaga/shipping/WitnessShippingBoundaryTest.java b/shipping-service/src/test/java/dev/argontechs/ordersaga/shipping/WitnessShippingBoundaryTest.java
+new file mode 100644
+index 0000000..8c8f372
+--- /dev/null
++++ b/shipping-service/src/test/java/dev/argontechs/ordersaga/shipping/WitnessShippingBoundaryTest.java
+@@ -0,0 +1,34 @@
++package dev.argontechs.ordersaga.shipping;
++
++import dev.argontechs.ordersaga.events.*;
++import dev.argontechs.ordersaga.messaging.*;
++import org.junit.jupiter.api.Test;
++import java.time.Instant;
++import java.util.UUID;
++import static org.junit.jupiter.api.Assertions.*;
++import static org.mockito.Mockito.*;
++
++class WitnessShippingBoundaryTest {
++    @Test
++    void authorityDeterminesFailureEvenWithZeroLocalFailureRate() {
++        var shipments = mock(ShipmentRepository.class);
++        var outbox = mock(OutboxWriter.class);
++        var guard = mock(IdempotencyGuard.class);
++        var witness = mock(WitnessEffects.class);
++        var client = mock(WitnessHttpClient.class);
++        var order = UUID.randomUUID();
++        var event = new InventoryReserved(UUID.randomUUID(), order, Instant.now());
++        when(guard.firstTime(event.getEventId())).thenReturn(true);
++        when(witness.enabled()).thenReturn(true);
++        when(witness.client()).thenReturn(client);
++        when(client.ship(order)).thenReturn(false);
++        var listener = new ShippingListener(shipments, outbox, guard, 0.0, witness);
++        listener.on(event);
++        var ordered = inOrder(client, shipments, outbox);
++        ordered.verify(client).ship(order);
++        ordered.verify(shipments).save(any(Shipment.class));
++        ordered.verify(outbox).write(eq(Topics.SHIPPING), eq(order), isA(ShipmentFailed.class));
++        assertThrows(IllegalArgumentException.class,
++                () -> new ShippingListener(shipments, outbox, guard, 1.0, witness));
++    }
++}

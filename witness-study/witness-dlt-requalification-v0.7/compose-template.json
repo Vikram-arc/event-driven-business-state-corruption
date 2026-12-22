@@ -1,0 +1,382 @@
+{
+  "name": "order-saga-witness-dlt",
+  "services": {
+    "kafka": {
+      "image": "apache/kafka:3.8.0",
+      "ports": [
+        "127.0.0.1:19092:9092"
+      ],
+      "environment": {
+        "KAFKA_NODE_ID": 1,
+        "KAFKA_PROCESS_ROLES": "broker,controller",
+        "KAFKA_CONTROLLER_QUORUM_VOTERS": "1@kafka:9093",
+        "KAFKA_LISTENERS": "PLAINTEXT://:19092,CONTROLLER://:9093,EXTERNAL://:9092",
+        "KAFKA_ADVERTISED_LISTENERS": "PLAINTEXT://kafka:19092,EXTERNAL://localhost:19092",
+        "KAFKA_LISTENER_SECURITY_PROTOCOL_MAP": "PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT,EXTERNAL:PLAINTEXT",
+        "KAFKA_CONTROLLER_LISTENER_NAMES": "CONTROLLER",
+        "KAFKA_INTER_BROKER_LISTENER_NAME": "PLAINTEXT",
+        "KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR": 1,
+        "KAFKA_AUTO_CREATE_TOPICS_ENABLE": "false",
+        "KAFKA_HEAP_OPTS": "-Xms256m -Xmx512m",
+        "KAFKA_LOG_DIRS": "/var/lib/kafka/data",
+        "CLUSTER_ID": "__KAFKA_CLUSTER_ID__"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:19092"
+        ],
+        "interval": "5s",
+        "timeout": "10s",
+        "retries": 20
+      },
+      "volumes": [
+        "kafka-data:/var/lib/kafka/data",
+        "kafka-secrets:/etc/kafka/secrets",
+        "kafka-config:/mnt/shared/config"
+      ],
+      "mem_limit": "1024m"
+    },
+    "postgres": {
+      "image": "postgres:16-alpine",
+      "ports": [
+        "127.0.0.1:15432:5432"
+      ],
+      "environment": {
+        "POSTGRES_USER": "postgres",
+        "POSTGRES_PASSWORD": "${WITNESS_DB_PASSWORD:?missing private database password}"
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "__APP__/infra/postgres-init.sql",
+          "target": "/docker-entrypoint-initdb.d/init.sql",
+          "read_only": true
+        },
+        "postgres-data:/var/lib/postgresql/data"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -U postgres"
+        ],
+        "interval": "5s",
+        "timeout": "5s",
+        "retries": 20
+      },
+      "mem_limit": "384m"
+    },
+    "jaeger": {
+      "image": "jaegertracing/all-in-one:1.60",
+      "ports": [
+        "127.0.0.1:26686:16686",
+        "127.0.0.1:14318:4318"
+      ],
+      "environment": {
+        "COLLECTOR_OTLP_ENABLED": "true",
+        "SPAN_STORAGE_TYPE": "memory"
+      },
+      "command": [
+        "--memory.max-traces=1000"
+      ],
+      "mem_limit": "768m"
+    },
+    "order-service": {
+      "build": {
+        "context": "__APP__/order-service"
+      },
+      "ports": [
+        "127.0.0.1:18081:8081"
+      ],
+      "environment": {
+        "SPRING_DATASOURCE_URL": "jdbc:postgresql://postgres:5432/orders_db",
+        "SPRING_KAFKA_BOOTSTRAP_SERVERS": "kafka:19092",
+        "SPRING_KAFKA_PROPERTIES_SCHEMA_REGISTRY_URL": "http://schema-registry:8081",
+        "MANAGEMENT_OTLP_TRACING_ENDPOINT": "http://jaeger:4318/v1/traces",
+        "JAVA_TOOL_OPTIONS": "-Xms64m -Xmx256m",
+        "SPRING_APPLICATION_JSON": "{\"research\":{\"fault\":{\"enabled\":false},\"payment-fault\":{\"enabled\":false},\"inventory-fault\":{\"enabled\":false},\"shipping-delay-ms\":0},\"psp\":{\"failure-rate\":0.0},\"shipping\":{\"failure-rate\":0.0}}",
+        "SPRING_DATASOURCE_PASSWORD": "${WITNESS_DB_PASSWORD:?missing private database password}"
+      },
+      "depends_on": {
+        "kafka": {
+          "condition": "service_healthy"
+        },
+        "postgres": {
+          "condition": "service_healthy"
+        },
+        "schema-registry": {
+          "condition": "service_healthy"
+        },
+        "jaeger": {
+          "condition": "service_started"
+        }
+      },
+      "mem_limit": "640m"
+    },
+    "payment-service": {
+      "build": {
+        "context": "__APP__/payment-service"
+      },
+      "ports": [
+        "127.0.0.1:18082:8082"
+      ],
+      "environment": {
+        "SPRING_DATASOURCE_URL": "jdbc:postgresql://postgres:5432/payments_db",
+        "SPRING_KAFKA_BOOTSTRAP_SERVERS": "kafka:19092",
+        "SPRING_KAFKA_PROPERTIES_SCHEMA_REGISTRY_URL": "http://schema-registry:8081",
+        "MANAGEMENT_OTLP_TRACING_ENDPOINT": "http://jaeger:4318/v1/traces",
+        "JAVA_TOOL_OPTIONS": "-Xms64m -Xmx256m",
+        "SPRING_APPLICATION_JSON": "{\"research\":{\"fault\":{\"enabled\":false},\"payment-fault\":{\"enabled\":false},\"inventory-fault\":{\"enabled\":false},\"shipping-delay-ms\":0,\"witness\":{\"enabled\":true,\"url\":\"http://witness:8765\",\"ledger-id\":\"__LEDGER_ID__\"}},\"psp\":{\"failure-rate\":0.0},\"shipping\":{\"failure-rate\":0.0}}",
+        "SPRING_DATASOURCE_PASSWORD": "${WITNESS_DB_PASSWORD:?missing private database password}",
+        "RESEARCH_WITNESS_TOKEN": "${WITNESS_APP_TOKEN:?missing witness token}"
+      },
+      "depends_on": {
+        "kafka": {
+          "condition": "service_healthy"
+        },
+        "postgres": {
+          "condition": "service_healthy"
+        },
+        "schema-registry": {
+          "condition": "service_healthy"
+        },
+        "jaeger": {
+          "condition": "service_started"
+        },
+        "witness": {
+          "condition": "service_healthy"
+        }
+      },
+      "mem_limit": "640m"
+    },
+    "inventory-service": {
+      "build": {
+        "context": "__APP__/inventory-service"
+      },
+      "ports": [
+        "127.0.0.1:18083:8083"
+      ],
+      "environment": {
+        "SPRING_DATASOURCE_URL": "jdbc:postgresql://postgres:5432/inventory_db",
+        "SPRING_KAFKA_BOOTSTRAP_SERVERS": "kafka:19092",
+        "SPRING_KAFKA_PROPERTIES_SCHEMA_REGISTRY_URL": "http://schema-registry:8081",
+        "MANAGEMENT_OTLP_TRACING_ENDPOINT": "http://jaeger:4318/v1/traces",
+        "JAVA_TOOL_OPTIONS": "-Xms64m -Xmx256m",
+        "SPRING_APPLICATION_JSON": "{\"research\":{\"fault\":{\"enabled\":false},\"payment-fault\":{\"enabled\":false},\"inventory-fault\":{\"enabled\":false},\"shipping-delay-ms\":0,\"witness\":{\"enabled\":true,\"url\":\"http://witness:8765\",\"ledger-id\":\"__LEDGER_ID__\"}},\"psp\":{\"failure-rate\":0.0},\"shipping\":{\"failure-rate\":0.0}}",
+        "SPRING_DATASOURCE_PASSWORD": "${WITNESS_DB_PASSWORD:?missing private database password}",
+        "RESEARCH_WITNESS_TOKEN": "${WITNESS_APP_TOKEN:?missing witness token}"
+      },
+      "depends_on": {
+        "kafka": {
+          "condition": "service_healthy"
+        },
+        "postgres": {
+          "condition": "service_healthy"
+        },
+        "schema-registry": {
+          "condition": "service_healthy"
+        },
+        "jaeger": {
+          "condition": "service_started"
+        },
+        "witness": {
+          "condition": "service_healthy"
+        }
+      },
+      "mem_limit": "640m"
+    },
+    "shipping-service": {
+      "build": {
+        "context": "__APP__/shipping-service"
+      },
+      "ports": [
+        "127.0.0.1:18084:8084"
+      ],
+      "environment": {
+        "SPRING_DATASOURCE_URL": "jdbc:postgresql://postgres:5432/shipping_db",
+        "SPRING_KAFKA_BOOTSTRAP_SERVERS": "kafka:19092",
+        "SPRING_KAFKA_PROPERTIES_SCHEMA_REGISTRY_URL": "http://schema-registry:8081",
+        "MANAGEMENT_OTLP_TRACING_ENDPOINT": "http://jaeger:4318/v1/traces",
+        "JAVA_TOOL_OPTIONS": "-Xms64m -Xmx256m",
+        "SPRING_APPLICATION_JSON": "{\"research\":{\"fault\":{\"enabled\":false},\"payment-fault\":{\"enabled\":false},\"inventory-fault\":{\"enabled\":false},\"shipping-delay-ms\":0,\"witness\":{\"enabled\":true,\"url\":\"http://witness:8765\",\"ledger-id\":\"__LEDGER_ID__\"}},\"psp\":{\"failure-rate\":0.0},\"shipping\":{\"failure-rate\":0.0}}",
+        "SPRING_DATASOURCE_PASSWORD": "${WITNESS_DB_PASSWORD:?missing private database password}",
+        "RESEARCH_WITNESS_TOKEN": "${WITNESS_APP_TOKEN:?missing witness token}"
+      },
+      "depends_on": {
+        "kafka": {
+          "condition": "service_healthy"
+        },
+        "postgres": {
+          "condition": "service_healthy"
+        },
+        "schema-registry": {
+          "condition": "service_healthy"
+        },
+        "jaeger": {
+          "condition": "service_started"
+        },
+        "witness": {
+          "condition": "service_healthy"
+        }
+      },
+      "mem_limit": "640m"
+    },
+    "order-view-service": {
+      "build": {
+        "context": "__APP__/order-view-service"
+      },
+      "ports": [
+        "127.0.0.1:18086:8086"
+      ],
+      "environment": {
+        "SPRING_KAFKA_BOOTSTRAP_SERVERS": "kafka:19092",
+        "SPRING_KAFKA_PROPERTIES_SCHEMA_REGISTRY_URL": "http://schema-registry:8081",
+        "MANAGEMENT_OTLP_TRACING_ENDPOINT": "http://jaeger:4318/v1/traces",
+        "JAVA_TOOL_OPTIONS": "-Xms64m -Xmx256m",
+        "SPRING_APPLICATION_JSON": "{\"research\":{\"fault\":{\"enabled\":false},\"payment-fault\":{\"enabled\":false},\"inventory-fault\":{\"enabled\":false},\"shipping-delay-ms\":0},\"psp\":{\"failure-rate\":0.0},\"shipping\":{\"failure-rate\":0.0}}"
+      },
+      "depends_on": {
+        "kafka": {
+          "condition": "service_healthy"
+        },
+        "schema-registry": {
+          "condition": "service_healthy"
+        },
+        "jaeger": {
+          "condition": "service_started"
+        }
+      },
+      "mem_limit": "640m"
+    },
+    "schema-registry": {
+      "image": "confluentinc/cp-schema-registry:7.7.0",
+      "ports": [
+        "127.0.0.1:18085:8081"
+      ],
+      "environment": {
+        "SCHEMA_REGISTRY_HOST_NAME": "schema-registry",
+        "SCHEMA_REGISTRY_LISTENERS": "http://0.0.0.0:8081",
+        "SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS": "PLAINTEXT://kafka:19092",
+        "SCHEMA_REGISTRY_HEAP_OPTS": "-Xms128m -Xmx256m"
+      },
+      "depends_on": {
+        "kafka": {
+          "condition": "service_healthy"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "curl -sf http://localhost:8081/subjects || exit 1"
+        ],
+        "interval": "5s",
+        "timeout": "5s",
+        "retries": 20
+      },
+      "mem_limit": "640m"
+    },
+    "prometheus": {
+      "image": "prom/prometheus:v2.55.1",
+      "ports": [
+        "127.0.0.1:19090:9090"
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "__APP__/infra/prometheus.yml",
+          "target": "/etc/prometheus/prometheus.yml",
+          "read_only": true
+        },
+        "prometheus-data:/prometheus"
+      ],
+      "mem_limit": "256m"
+    },
+    "grafana": {
+      "image": "grafana/grafana:11.2.0",
+      "ports": [
+        "127.0.0.1:13000:3000"
+      ],
+      "environment": {
+        "GF_AUTH_ANONYMOUS_ENABLED": "true",
+        "GF_AUTH_ANONYMOUS_ORG_ROLE": "Viewer"
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "__APP__/infra/grafana/provisioning",
+          "target": "/etc/grafana/provisioning",
+          "read_only": true
+        },
+        "grafana-data:/var/lib/grafana"
+      ],
+      "depends_on": {
+        "prometheus": {
+          "condition": "service_started"
+        }
+      },
+      "profiles": [
+        "dashboard"
+      ],
+      "mem_limit": "256m"
+    },
+    "witness": {
+      "image": "python:3.13-slim",
+      "working_dir": "/opt/witness",
+      "read_only": true,
+      "environment": {
+        "WITNESS_APP_TOKEN": "${WITNESS_APP_TOKEN:?missing witness token}",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUNBUFFERED": "1"
+      },
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "witness.server",
+        "serve",
+        "--db",
+        "/ledger/ledger.sqlite",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8765"
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "__BACKEND__",
+          "target": "/opt/witness",
+          "read_only": true
+        },
+        {
+          "type": "bind",
+          "source": "__AUTHORITY__",
+          "target": "/ledger"
+        }
+      ],
+      "ports": [
+        "127.0.0.1:18765:8765"
+      ],
+      "mem_limit": "128m",
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:8765/health',timeout=3).status==200"
+        ],
+        "interval": "5s",
+        "timeout": "4s",
+        "retries": 20
+      }
+    }
+  },
+  "volumes": {
+    "postgres-data": {},
+    "kafka-data": {},
+    "prometheus-data": {},
+    "grafana-data": {},
+    "kafka-secrets": {},
+    "kafka-config": {}
+  }
+}

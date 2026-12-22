@@ -1,0 +1,3001 @@
+{
+  "trial_number": 66,
+  "block": 8,
+  "position": 3,
+  "scenario": "PAY-01",
+  "quantity": 5,
+  "unit_price": "68.98",
+  "monetary_delta": "5.00",
+  "quantity_delta": 2,
+  "run_ids": [
+    "9cc81b1c-85cf-413f-bd27-f2b96d16a47b"
+  ],
+  "exit_code": 0,
+  "error": null,
+  "pause_reasons": [],
+  "continue_campaign": true,
+  "integrity": {
+    "verified": true,
+    "manifest_sha256": "2ba94ea34b84d4628fbf869d9992536c81ebd098b27c72714199cf62e6db8b5b",
+    "files_verified": 52
+  },
+  "final_summary": {
+    "executor_version": "3.1",
+    "run_id": "9cc81b1c-85cf-413f-bd27-f2b96d16a47b",
+    "scenario": "PAY-01",
+    "phase": "formal-experiment",
+    "parameters": {
+      "quantity": 5,
+      "unit_price": "68.98",
+      "monetary_delta": "5.00",
+      "quantity_delta": 2,
+      "application_revision": "7898bd4e876ac85178de749de82da6489106a6dc"
+    },
+    "order_id": "ddaeadec-4049-42eb-b3df-d790590ad820",
+    "submission_outcome": "ACCEPTED",
+    "fault_activation": "ACTIVATED",
+    "activation_details": {
+      "activation_version": "1.1",
+      "source_attribution_available": true,
+      "scenario": "PAY-01",
+      "order_id": "ddaeadec-4049-42eb-b3df-d790590ad820",
+      "collection_complete": true,
+      "records": [
+        {
+          "scenario": "PAY-01",
+          "order_id": "ddaeadec-4049-42eb-b3df-d790590ad820",
+          "field": "orderTotal",
+          "before": "344.90",
+          "after": "349.90",
+          "service": "order-service"
+        }
+      ],
+      "matching_records": [
+        {
+          "scenario": "PAY-01",
+          "order_id": "ddaeadec-4049-42eb-b3df-d790590ad820",
+          "field": "orderTotal",
+          "before": "344.90",
+          "after": "349.90",
+          "service": "order-service"
+        }
+      ],
+      "unexpected_records": [],
+      "status": "ACTIVATED",
+      "collection_errors": [],
+      "log_history_completeness_verified": false
+    },
+    "stock_isolation": {
+      "isolation_version": "1.0",
+      "verified": true,
+      "target_order_id": "ddaeadec-4049-42eb-b3df-d790590ad820",
+      "new_orders": [
+        "ddaeadec-4049-42eb-b3df-d790590ad820"
+      ],
+      "removed_orders": [],
+      "changed_orders": [],
+      "pending_before": [],
+      "unrelated_reservations_unchanged": true,
+      "reasons": [],
+      "scope": "Database boundary checks under controlled sequential execution"
+    },
+    "collection": {
+      "collection_version": "1.0",
+      "collectors": {
+        "operational": {
+          "status": "COMPLETED",
+          "error": null,
+          "elapsed_seconds": 0.2551523754373193
+        },
+        "state": {
+          "status": "COMPLETED",
+          "error": null,
+          "elapsed_seconds": 0.6095256255939603
+        },
+        "events": {
+          "status": "COMPLETED",
+          "error": null,
+          "elapsed_seconds": 0.2467529596760869
+        },
+        "trace": {
+          "status": "COMPLETED",
+          "error": null,
+          "elapsed_seconds": 0.19557554181665182
+        }
+      },
+      "all_collectors_completed": true
+    },
+    "evaluation": {
+      "adapter_version": "1.1",
+      "kafka_integrity": {
+        "integrity_version": "1.0",
+        "verified": true,
+        "record_count": 1227,
+        "reported_record_count": 1227,
+        "partition_count": 12,
+        "duplicate_offsets": 0,
+        "payload_hash_mismatches": 0,
+        "offset_gaps": 0,
+        "reasons": []
+      },
+      "run_id": "9cc81b1c-85cf-413f-bd27-f2b96d16a47b",
+      "scenario": "PAY-01",
+      "order_id": "ddaeadec-4049-42eb-b3df-d790590ad820",
+      "phase": "formal-experiment",
+      "expected_outcome": "SUCCESS",
+      "intent_provenance": {
+        "intent_ready": true,
+        "checks": {
+          "preparation_journal_matches": true,
+          "run_id_matches": true,
+          "trial_id_matches": true,
+          "customer_matches": true,
+          "request_hash_matches": true,
+          "submission_accepted": true,
+          "http_status_matches": true,
+          "order_id_matches": true
+        }
+      },
+      "evidence_loading": {
+        "loader_version": "1.0",
+        "sources": {
+          "intent": {
+            "path": "/Users/vikrammohanagandhi/Research/Ecommerce-Correctness-Research/results/9cc81b1c-85cf-413f-bd27-f2b96d16a47b/intent.jsonl",
+            "status": "LOADED",
+            "size_bytes": 535,
+            "sha256": "968dbe481e9c63b23e7526247242b51e88556729f57d41d5164b68f06fadef20",
+            "error": null,
+            "load_elapsed_ns": 207291
+          },
+          "state": {
+            "path": "/Users/vikrammohanagandhi/Research/Ecommerce-Correctness-Research/evidence/9cc81b1c-85cf-413f-bd27-f2b96d16a47b/state-ddaeadec-4049-42eb-b3df-d790590ad820.json",
+            "status": "LOADED",
+            "size_bytes": 1270,
+            "sha256": "e6dfba4f8094b2447b52b521ff8f6c911c287102281cd68f20964558a3cfeb1d",
+            "error": null,
+            "load_elapsed_ns": 27666
+          },
+          "events": {
+            "path": "/Users/vikrammohanagandhi/Research/Ecommerce-Correctness-Research/evidence/9cc81b1c-85cf-413f-bd27-f2b96d16a47b-kafka/events.jsonl",
+            "status": "LOADED",
+            "size_bytes": 1217848,
+            "sha256": "97b162c5259a4a348928f9fcf52cd094cd77a80381a1e38392e83367d72c0ebe",
+            "error": null,
+            "load_elapsed_ns": 5047625
+          },
+          "kafka_summary": {
+            "path": "/Users/vikrammohanagandhi/Research/Ecommerce-Correctness-Research/evidence/9cc81b1c-85cf-413f-bd27-f2b96d16a47b-kafka/summary.json",
+            "status": "LOADED",
+            "size_bytes": 267,
+            "sha256": "5a90d3e0f7359a5320643fa8e0ee5e478d900b0e53c59ddb37ba9e9d1f590a0c",
+            "error": null,
+            "load_elapsed_ns": 57458
+          },
+          "kafka_boundaries": {
+            "path": "/Users/vikrammohanagandhi/Research/Ecommerce-Correctness-Research/evidence/9cc81b1c-85cf-413f-bd27-f2b96d16a47b-kafka/offset-boundaries.json",
+            "status": "LOADED",
+            "size_bytes": 1387,
+            "sha256": "14b011fae2978fe612bec4f60ec7b7b73a9a59c8bd2d2b359baad75d22198fd7",
+            "error": null,
+            "load_elapsed_ns": 26833
+          },
+          "operational_before": {
+            "path": "/Users/vikrammohanagandhi/Research/Ecommerce-Correctness-Research/evidence/9cc81b1c-85cf-413f-bd27-f2b96d16a47b/operational-before.json",
+            "status": "LOADED",
+            "size_bytes": 23043,
+            "sha256": "bdc0629ed97ef1c32f3a46fc0dc2c2ca2f7b9c3b78546f812785f4a6403875aa",
+            "error": null,
+            "load_elapsed_ns": 213459
+          },
+          "operational_after": {
+            "path": "/Users/vikrammohanagandhi/Research/Ecommerce-Correctness-Research/evidence/9cc81b1c-85cf-413f-bd27-f2b96d16a47b/operational-after.json",
+            "status": "LOADED",
+            "size_bytes": 23045,
+            "sha256": "73dfe42ed71b9c87ea757a3084cbd42af3846c7c27099756b23ad0153b7d486a",
+            "error": null,
+            "load_elapsed_ns": 74250
+          },
+          "trace": {
+            "path": "/Users/vikrammohanagandhi/Research/Ecommerce-Correctness-Research/evidence/9cc81b1c-85cf-413f-bd27-f2b96d16a47b/trace-ddaeadec-4049-42eb-b3df-d790590ad820.json",
+            "status": "LOADED",
+            "size_bytes": 46007,
+            "sha256": "bdcce412e3e6734bd5b1fe5028c561aff2579912c96d3451ae81e082478b1ddb",
+            "error": null,
+            "load_elapsed_ns": 139042
+          },
+          "stock_before": {
+            "path": "/Users/vikrammohanagandhi/Research/Ecommerce-Correctness-Research/evidence/9cc81b1c-85cf-413f-bd27-f2b96d16a47b/stock-before.json",
+            "status": "LOADED",
+            "size_bytes": 32,
+            "sha256": "84163af61c12303d32afb429e05ca777f89932944108c1c0c94bc69a03492f3e",
+            "error": null,
+            "load_elapsed_ns": 140750
+          },
+          "stock_after": {
+            "path": "/Users/vikrammohanagandhi/Research/Ecommerce-Correctness-Research/evidence/9cc81b1c-85cf-413f-bd27-f2b96d16a47b/stock-after.json",
+            "status": "LOADED",
+            "size_bytes": 32,
+            "sha256": "be64b82f01e9c1a018851af0ee99e6afb042136c30f1b426e756bb5ac448b63a",
+            "error": null,
+            "load_elapsed_ns": 18417
+          }
+        },
+        "all_sources_loaded": true,
+        "total_loaded_bytes": 1313466
+      },
+      "evidence_sizes": {
+        "D1": {
+          "available_sources": [
+            {
+              "source": "operational_after",
+              "size_bytes": 23045
+            },
+            {
+              "source": "operational_before",
+              "size_bytes": 23043
+            },
+            {
+              "source": "trace",
+              "size_bytes": 46007
+            }
+          ],
+          "missing_sources": [],
+          "total_available_bytes": 92095,
+          "complete": true,
+          "measurement_scope": "Serialized evidence input size"
+        },
+        "D2": {
+          "available_sources": [
+            {
+              "source": "state",
+              "size_bytes": 1270
+            }
+          ],
+          "missing_sources": [],
+          "total_available_bytes": 1270,
+          "complete": true,
+          "measurement_scope": "Serialized evidence input size"
+        },
+        "D3": {
+          "available_sources": [
+            {
+              "source": "events",
+              "size_bytes": 1217848
+            },
+            {
+              "source": "kafka_boundaries",
+              "size_bytes": 1387
+            },
+            {
+              "source": "kafka_summary",
+              "size_bytes": 267
+            }
+          ],
+          "missing_sources": [],
+          "total_available_bytes": 1219502,
+          "complete": true,
+          "measurement_scope": "Serialized evidence input size"
+        },
+        "D4": {
+          "available_sources": [
+            {
+              "source": "events",
+              "size_bytes": 1217848
+            },
+            {
+              "source": "kafka_boundaries",
+              "size_bytes": 1387
+            },
+            {
+              "source": "kafka_summary",
+              "size_bytes": 267
+            },
+            {
+              "source": "state",
+              "size_bytes": 1270
+            }
+          ],
+          "missing_sources": [],
+          "total_available_bytes": 1220772,
+          "complete": true,
+          "measurement_scope": "Serialized evidence input size"
+        },
+        "D5": {
+          "available_sources": [
+            {
+              "source": "events",
+              "size_bytes": 1217848
+            },
+            {
+              "source": "intent",
+              "size_bytes": 535
+            },
+            {
+              "source": "kafka_boundaries",
+              "size_bytes": 1387
+            },
+            {
+              "source": "kafka_summary",
+              "size_bytes": 267
+            },
+            {
+              "source": "state",
+              "size_bytes": 1270
+            }
+          ],
+          "missing_sources": [],
+          "total_available_bytes": 1221307,
+          "complete": true,
+          "measurement_scope": "Serialized evidence input size"
+        }
+      },
+      "trace_correlation_error": null,
+      "target_event_count": 4,
+      "target_event_serialized_bytes": 3847,
+      "stock_isolation_assumed": true,
+      "formal_analysis_eligible": false,
+      "evaluation_version": "3.0",
+      "evidence_quality": {
+        "gate_version": "2.1",
+        "order_id": "ddaeadec-4049-42eb-b3df-d790590ad820",
+        "verdict": "READY",
+        "state_ready": true,
+        "events_ready": true,
+        "state_gaps": [],
+        "event_gaps": [],
+        "reasons": [],
+        "record_counts": {
+          "orders": 1,
+          "order_items": 1,
+          "payments": 1,
+          "reservations": 1,
+          "shipments": 1
+        },
+        "event_counts": {
+          "InventoryReserved": 1,
+          "OrderCreated": 1,
+          "PaymentAuthorized": 1,
+          "OrderShipped": 1
+        },
+        "scope": "Evidence availability and integrity only"
+      },
+      "evidence_readiness": {
+        "counters": true,
+        "traces": true,
+        "state": true,
+        "events": true,
+        "intent": true
+      },
+      "operational_components": {
+        "counters": {
+          "detector": "D1_OPERATIONAL",
+          "verdict": "NO_ALERT",
+          "alerts": [],
+          "coverage_gaps": [],
+          "observations": {
+            "http_requests_increase": "0",
+            "producer_errors_increase": "0",
+            "listener_requests_increase": "0",
+            "template_requests_increase": "0",
+            "dlt_offset_increase": 0
+          },
+          "scope": "Window-level operational counters",
+          "trace_error_check": "NOT_IMPLEMENTED"
+        },
+        "trace": {
+          "order_id": "ddaeadec-4049-42eb-b3df-d790590ad820",
+          "trace_id": "33a6fd5cda5ba6818b1067b46810bfae",
+          "collected_at": "2026-12-18T04:52:16.432289+00:00",
+          "span_count": 18,
+          "services": [
+            "inventory-service",
+            "order-service",
+            "payment-service",
+            "shipping-service"
+          ],
+          "missing_services": [],
+          "error_span_count": 0,
+          "error_spans": [],
+          "verdict": "NO_ALERT",
+          "raw_trace": {
+            "data": [
+              {
+                "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                "spans": [
+                  {
+                    "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                    "spanID": "91f08c08f5466dba",
+                    "operationName": "payments.events receive",
+                    "references": [
+                      {
+                        "refType": "CHILD_OF",
+                        "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                        "spanID": "30d08b7e0bfc9237"
+                      }
+                    ],
+                    "startTime": 1797569475504974,
+                    "duration": 13457,
+                    "tags": [
+                      {
+                        "key": "otel.library.name",
+                        "type": "string",
+                        "value": "org.springframework.boot"
+                      },
+                      {
+                        "key": "otel.library.version",
+                        "type": "string",
+                        "value": "3.5.0"
+                      },
+                      {
+                        "key": "messaging.consumer.id",
+                        "type": "string",
+                        "value": "inventory-service - consumer-inventory-service-1"
+                      },
+                      {
+                        "key": "messaging.kafka.client_id",
+                        "type": "string",
+                        "value": "consumer-inventory-service-1"
+                      },
+                      {
+                        "key": "messaging.kafka.consumer.group",
+                        "type": "string",
+                        "value": "inventory-service"
+                      },
+                      {
+                        "key": "messaging.kafka.message.offset",
+                        "type": "string",
+                        "value": "106"
+                      },
+                      {
+                        "key": "messaging.kafka.source.partition",
+                        "type": "string",
+                        "value": "0"
+                      },
+                      {
+                        "key": "messaging.operation",
+                        "type": "string",
+                        "value": "receive"
+                      },
+                      {
+                        "key": "messaging.source.kind",
+                        "type": "string",
+                        "value": "topic"
+                      },
+                      {
+                        "key": "messaging.source.name",
+                        "type": "string",
+                        "value": "payments.events"
+                      },
+                      {
+                        "key": "messaging.system",
+                        "type": "string",
+                        "value": "kafka"
+                      },
+                      {
+                        "key": "peer.service",
+                        "type": "string",
+                        "value": "Apache Kafka: 5L6g3nShT-eMCtK--X86sw"
+                      },
+                      {
+                        "key": "spring.kafka.listener.id",
+                        "type": "string",
+                        "value": "org.springframework.kafka.KafkaListenerEndpointContainer#0-0"
+                      },
+                      {
+                        "key": "span.kind",
+                        "type": "string",
+                        "value": "consumer"
+                      },
+                      {
+                        "key": "internal.span.format",
+                        "type": "string",
+                        "value": "otlp"
+                      }
+                    ],
+                    "logs": [],
+                    "processID": "p1",
+                    "warnings": null
+                  },
+                  {
+                    "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                    "spanID": "bbe041c84ec2b881",
+                    "operationName": "outbox-publish",
+                    "references": [
+                      {
+                        "refType": "CHILD_OF",
+                        "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                        "spanID": "91f08c08f5466dba"
+                      }
+                    ],
+                    "startTime": 1797569475538698,
+                    "duration": 2720,
+                    "tags": [
+                      {
+                        "key": "otel.library.name",
+                        "type": "string",
+                        "value": "org.springframework.boot"
+                      },
+                      {
+                        "key": "otel.library.version",
+                        "type": "string",
+                        "value": "3.5.0"
+                      },
+                      {
+                        "key": "span.kind",
+                        "type": "string",
+                        "value": "internal"
+                      },
+                      {
+                        "key": "internal.span.format",
+                        "type": "string",
+                        "value": "otlp"
+                      }
+                    ],
+                    "logs": [],
+                    "processID": "p1",
+                    "warnings": [
+                      "clock skew adjustment disabled; not applying calculated delta of -28.355396ms"
+                    ]
+                  },
+                  {
+                    "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                    "spanID": "1dd4d147d18ef8e7",
+                    "operationName": "shipping.events receive",
+                    "references": [
+                      {
+                        "refType": "CHILD_OF",
+                        "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                        "spanID": "4fe0e2d773f4357f"
+                      }
+                    ],
+                    "startTime": 1797569476052731,
+                    "duration": 661,
+                    "tags": [
+                      {
+                        "key": "otel.library.name",
+                        "type": "string",
+                        "value": "org.springframework.boot"
+                      },
+                      {
+                        "key": "otel.library.version",
+                        "type": "string",
+                        "value": "3.5.0"
+                      },
+                      {
+                        "key": "messaging.consumer.id",
+                        "type": "string",
+                        "value": "inventory-service - consumer-inventory-service-1"
+                      },
+                      {
+                        "key": "messaging.kafka.client_id",
+                        "type": "string",
+                        "value": "consumer-inventory-service-1"
+                      },
+                      {
+                        "key": "messaging.kafka.consumer.group",
+                        "type": "string",
+                        "value": "inventory-service"
+                      },
+                      {
+                        "key": "messaging.kafka.message.offset",
+                        "type": "string",
+                        "value": "86"
+                      },
+                      {
+                        "key": "messaging.kafka.source.partition",
+                        "type": "string",
+                        "value": "0"
+                      },
+                      {
+                        "key": "messaging.operation",
+                        "type": "string",
+                        "value": "receive"
+                      },
+                      {
+                        "key": "messaging.source.kind",
+                        "type": "string",
+                        "value": "topic"
+                      },
+                      {
+                        "key": "messaging.source.name",
+                        "type": "string",
+                        "value": "shipping.events"
+                      },
+                      {
+                        "key": "messaging.system",
+                        "type": "string",
+                        "value": "kafka"
+                      },
+                      {
+                        "key": "peer.service",
+                        "type": "string",
+                        "value": "Apache Kafka: 5L6g3nShT-eMCtK--X86sw"
+                      },
+                      {
+                        "key": "spring.kafka.listener.id",
+                        "type": "string",
+                        "value": "org.springframework.kafka.KafkaListenerEndpointContainer#0-0"
+                      },
+                      {
+                        "key": "span.kind",
+                        "type": "string",
+                        "value": "consumer"
+                      },
+                      {
+                        "key": "internal.span.format",
+                        "type": "string",
+                        "value": "otlp"
+                      }
+                    ],
+                    "logs": [],
+                    "processID": "p1",
+                    "warnings": [
+                      "clock skew adjustment disabled; not applying calculated delta of -2.586063ms"
+                    ]
+                  },
+                  {
+                    "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                    "spanID": "28b07628beff8732",
+                    "operationName": "inventory.events send",
+                    "references": [
+                      {
+                        "refType": "CHILD_OF",
+                        "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                        "spanID": "bbe041c84ec2b881"
+                      }
+                    ],
+                    "startTime": 1797569475538849,
+                    "duration": 2718,
+                    "tags": [
+                      {
+                        "key": "otel.library.name",
+                        "type": "string",
+                        "value": "org.springframework.boot"
+                      },
+                      {
+                        "key": "otel.library.version",
+                        "type": "string",
+                        "value": "3.5.0"
+                      },
+                      {
+                        "key": "messaging.destination.kind",
+                        "type": "string",
+                        "value": "topic"
+                      },
+                      {
+                        "key": "messaging.destination.name",
+                        "type": "string",
+                        "value": "inventory.events"
+                      },
+                      {
+                        "key": "messaging.operation",
+                        "type": "string",
+                        "value": "publish"
+                      },
+                      {
+                        "key": "messaging.system",
+                        "type": "string",
+                        "value": "kafka"
+                      },
+                      {
+                        "key": "peer.service",
+                        "type": "string",
+                        "value": "Apache Kafka: 5L6g3nShT-eMCtK--X86sw"
+                      },
+                      {
+                        "key": "spring.kafka.template.name",
+                        "type": "string",
+                        "value": "kafkaTemplate"
+                      },
+                      {
+                        "key": "span.kind",
+                        "type": "string",
+                        "value": "producer"
+                      },
+                      {
+                        "key": "internal.span.format",
+                        "type": "string",
+                        "value": "otlp"
+                      }
+                    ],
+                    "logs": [],
+                    "processID": "p1",
+                    "warnings": [
+                      "clock skew adjustment disabled; not applying calculated delta of -150\u00b5s"
+                    ]
+                  },
+                  {
+                    "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                    "spanID": "4fe0e2d773f4357f",
+                    "operationName": "shipping.events send",
+                    "references": [
+                      {
+                        "refType": "CHILD_OF",
+                        "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                        "spanID": "a243320f054e9e0b"
+                      }
+                    ],
+                    "startTime": 1797569476049218,
+                    "duration": 2514,
+                    "tags": [
+                      {
+                        "key": "otel.library.name",
+                        "type": "string",
+                        "value": "org.springframework.boot"
+                      },
+                      {
+                        "key": "otel.library.version",
+                        "type": "string",
+                        "value": "3.5.0"
+                      },
+                      {
+                        "key": "messaging.destination.kind",
+                        "type": "string",
+                        "value": "topic"
+                      },
+                      {
+                        "key": "messaging.destination.name",
+                        "type": "string",
+                        "value": "shipping.events"
+                      },
+                      {
+                        "key": "messaging.operation",
+                        "type": "string",
+                        "value": "publish"
+                      },
+                      {
+                        "key": "messaging.system",
+                        "type": "string",
+                        "value": "kafka"
+                      },
+                      {
+                        "key": "peer.service",
+                        "type": "string",
+                        "value": "Apache Kafka: 5L6g3nShT-eMCtK--X86sw"
+                      },
+                      {
+                        "key": "spring.kafka.template.name",
+                        "type": "string",
+                        "value": "kafkaTemplate"
+                      },
+                      {
+                        "key": "span.kind",
+                        "type": "string",
+                        "value": "producer"
+                      },
+                      {
+                        "key": "internal.span.format",
+                        "type": "string",
+                        "value": "otlp"
+                      }
+                    ],
+                    "logs": [],
+                    "processID": "p2",
+                    "warnings": [
+                      "clock skew adjustment disabled; not applying calculated delta of -151.563\u00b5s"
+                    ]
+                  },
+                  {
+                    "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                    "spanID": "a243320f054e9e0b",
+                    "operationName": "outbox-publish",
+                    "references": [
+                      {
+                        "refType": "CHILD_OF",
+                        "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                        "spanID": "a1f1e9582819f37c"
+                      }
+                    ],
+                    "startTime": 1797569476049026,
+                    "duration": 2594,
+                    "tags": [
+                      {
+                        "key": "otel.library.name",
+                        "type": "string",
+                        "value": "org.springframework.boot"
+                      },
+                      {
+                        "key": "otel.library.version",
+                        "type": "string",
+                        "value": "3.5.0"
+                      },
+                      {
+                        "key": "span.kind",
+                        "type": "string",
+                        "value": "internal"
+                      },
+                      {
+                        "key": "internal.span.format",
+                        "type": "string",
+                        "value": "otlp"
+                      }
+                    ],
+                    "logs": [],
+                    "processID": "p2",
+                    "warnings": [
+                      "clock skew adjustment disabled; not applying calculated delta of -499.312188ms"
+                    ]
+                  },
+                  {
+                    "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                    "spanID": "a1f1e9582819f37c",
+                    "operationName": "inventory.events receive",
+                    "references": [
+                      {
+                        "refType": "CHILD_OF",
+                        "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                        "spanID": "28b07628beff8732"
+                      }
+                    ],
+                    "startTime": 1797569475544835,
+                    "duration": 12352,
+                    "tags": [
+                      {
+                        "key": "otel.library.name",
+                        "type": "string",
+                        "value": "org.springframework.boot"
+                      },
+                      {
+                        "key": "otel.library.version",
+                        "type": "string",
+                        "value": "3.5.0"
+                      },
+                      {
+                        "key": "messaging.consumer.id",
+                        "type": "string",
+                        "value": "shipping-service - consumer-shipping-service-1"
+                      },
+                      {
+                        "key": "messaging.kafka.client_id",
+                        "type": "string",
+                        "value": "consumer-shipping-service-1"
+                      },
+                      {
+                        "key": "messaging.kafka.consumer.group",
+                        "type": "string",
+                        "value": "shipping-service"
+                      },
+                      {
+                        "key": "messaging.kafka.message.offset",
+                        "type": "string",
+                        "value": "100"
+                      },
+                      {
+                        "key": "messaging.kafka.source.partition",
+                        "type": "string",
+                        "value": "0"
+                      },
+                      {
+                        "key": "messaging.operation",
+                        "type": "string",
+                        "value": "receive"
+                      },
+                      {
+                        "key": "messaging.source.kind",
+                        "type": "string",
+                        "value": "topic"
+                      },
+                      {
+                        "key": "messaging.source.name",
+                        "type": "string",
+                        "value": "inventory.events"
+                      },
+                      {
+                        "key": "messaging.system",
+                        "type": "string",
+                        "value": "kafka"
+                      },
+                      {
+                        "key": "peer.service",
+                        "type": "string",
+                        "value": "Apache Kafka: 5L6g3nShT-eMCtK--X86sw"
+                      },
+                      {
+                        "key": "spring.kafka.listener.id",
+                        "type": "string",
+                        "value": "org.springframework.kafka.KafkaListenerEndpointContainer#0-0"
+                      },
+                      {
+                        "key": "span.kind",
+                        "type": "string",
+                        "value": "consumer"
+                      },
+                      {
+                        "key": "internal.span.format",
+                        "type": "string",
+                        "value": "otlp"
+                      }
+                    ],
+                    "logs": [],
+                    "processID": "p2",
+                    "warnings": null
+                  },
+                  {
+                    "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                    "spanID": "30d08b7e0bfc9237",
+                    "operationName": "payments.events send",
+                    "references": [
+                      {
+                        "refType": "CHILD_OF",
+                        "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                        "spanID": "1b7f5505769673b6"
+                      }
+                    ],
+                    "startTime": 1797569475498747,
+                    "duration": 2489,
+                    "tags": [
+                      {
+                        "key": "otel.library.name",
+                        "type": "string",
+                        "value": "org.springframework.boot"
+                      },
+                      {
+                        "key": "otel.library.version",
+                        "type": "string",
+                        "value": "3.5.0"
+                      },
+                      {
+                        "key": "messaging.destination.kind",
+                        "type": "string",
+                        "value": "topic"
+                      },
+                      {
+                        "key": "messaging.destination.name",
+                        "type": "string",
+                        "value": "payments.events"
+                      },
+                      {
+                        "key": "messaging.operation",
+                        "type": "string",
+                        "value": "publish"
+                      },
+                      {
+                        "key": "messaging.system",
+                        "type": "string",
+                        "value": "kafka"
+                      },
+                      {
+                        "key": "peer.service",
+                        "type": "string",
+                        "value": "Apache Kafka: 5L6g3nShT-eMCtK--X86sw"
+                      },
+                      {
+                        "key": "spring.kafka.template.name",
+                        "type": "string",
+                        "value": "kafkaTemplate"
+                      },
+                      {
+                        "key": "span.kind",
+                        "type": "string",
+                        "value": "producer"
+                      },
+                      {
+                        "key": "internal.span.format",
+                        "type": "string",
+                        "value": "otlp"
+                      }
+                    ],
+                    "logs": [],
+                    "processID": "p3",
+                    "warnings": [
+                      "clock skew adjustment disabled; not applying calculated delta of -281.979\u00b5s"
+                    ]
+                  },
+                  {
+                    "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                    "spanID": "25a914d2ff3b6ccf",
+                    "operationName": "shipping.events receive",
+                    "references": [
+                      {
+                        "refType": "CHILD_OF",
+                        "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                        "spanID": "4fe0e2d773f4357f"
+                      }
+                    ],
+                    "startTime": 1797569476053181,
+                    "duration": 337,
+                    "tags": [
+                      {
+                        "key": "otel.library.name",
+                        "type": "string",
+                        "value": "org.springframework.boot"
+                      },
+                      {
+                        "key": "otel.library.version",
+                        "type": "string",
+                        "value": "3.5.0"
+                      },
+                      {
+                        "key": "messaging.consumer.id",
+                        "type": "string",
+                        "value": "payment-service - consumer-payment-service-1"
+                      },
+                      {
+                        "key": "messaging.kafka.client_id",
+                        "type": "string",
+                        "value": "consumer-payment-service-1"
+                      },
+                      {
+                        "key": "messaging.kafka.consumer.group",
+                        "type": "string",
+                        "value": "payment-service"
+                      },
+                      {
+                        "key": "messaging.kafka.message.offset",
+                        "type": "string",
+                        "value": "86"
+                      },
+                      {
+                        "key": "messaging.kafka.source.partition",
+                        "type": "string",
+                        "value": "0"
+                      },
+                      {
+                        "key": "messaging.operation",
+                        "type": "string",
+                        "value": "receive"
+                      },
+                      {
+                        "key": "messaging.source.kind",
+                        "type": "string",
+                        "value": "topic"
+                      },
+                      {
+                        "key": "messaging.source.name",
+                        "type": "string",
+                        "value": "shipping.events"
+                      },
+                      {
+                        "key": "messaging.system",
+                        "type": "string",
+                        "value": "kafka"
+                      },
+                      {
+                        "key": "peer.service",
+                        "type": "string",
+                        "value": "Apache Kafka: 5L6g3nShT-eMCtK--X86sw"
+                      },
+                      {
+                        "key": "spring.kafka.listener.id",
+                        "type": "string",
+                        "value": "org.springframework.kafka.KafkaListenerEndpointContainer#0-0"
+                      },
+                      {
+                        "key": "span.kind",
+                        "type": "string",
+                        "value": "consumer"
+                      },
+                      {
+                        "key": "internal.span.format",
+                        "type": "string",
+                        "value": "otlp"
+                      }
+                    ],
+                    "logs": [],
+                    "processID": "p3",
+                    "warnings": [
+                      "clock skew adjustment disabled; not applying calculated delta of -2.874959ms"
+                    ]
+                  },
+                  {
+                    "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                    "spanID": "1b7f5505769673b6",
+                    "operationName": "outbox-publish",
+                    "references": [
+                      {
+                        "refType": "CHILD_OF",
+                        "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                        "spanID": "748c00b14c3f0beb"
+                      }
+                    ],
+                    "startTime": 1797569475498255,
+                    "duration": 2910,
+                    "tags": [
+                      {
+                        "key": "otel.library.name",
+                        "type": "string",
+                        "value": "org.springframework.boot"
+                      },
+                      {
+                        "key": "otel.library.version",
+                        "type": "string",
+                        "value": "3.5.0"
+                      },
+                      {
+                        "key": "span.kind",
+                        "type": "string",
+                        "value": "internal"
+                      },
+                      {
+                        "key": "internal.span.format",
+                        "type": "string",
+                        "value": "otlp"
+                      }
+                    ],
+                    "logs": [],
+                    "processID": "p3",
+                    "warnings": [
+                      "clock skew adjustment disabled; not applying calculated delta of -23.792021ms"
+                    ]
+                  },
+                  {
+                    "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                    "spanID": "748c00b14c3f0beb",
+                    "operationName": "orders.events receive",
+                    "references": [
+                      {
+                        "refType": "CHILD_OF",
+                        "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                        "spanID": "f4b3e06fa9fe816b"
+                      }
+                    ],
+                    "startTime": 1797569475463480,
+                    "duration": 24875,
+                    "tags": [
+                      {
+                        "key": "otel.library.name",
+                        "type": "string",
+                        "value": "org.springframework.boot"
+                      },
+                      {
+                        "key": "otel.library.version",
+                        "type": "string",
+                        "value": "3.5.0"
+                      },
+                      {
+                        "key": "messaging.consumer.id",
+                        "type": "string",
+                        "value": "payment-service - consumer-payment-service-1"
+                      },
+                      {
+                        "key": "messaging.kafka.client_id",
+                        "type": "string",
+                        "value": "consumer-payment-service-1"
+                      },
+                      {
+                        "key": "messaging.kafka.consumer.group",
+                        "type": "string",
+                        "value": "payment-service"
+                      },
+                      {
+                        "key": "messaging.kafka.message.offset",
+                        "type": "string",
+                        "value": "86"
+                      },
+                      {
+                        "key": "messaging.kafka.source.partition",
+                        "type": "string",
+                        "value": "0"
+                      },
+                      {
+                        "key": "messaging.operation",
+                        "type": "string",
+                        "value": "receive"
+                      },
+                      {
+                        "key": "messaging.source.kind",
+                        "type": "string",
+                        "value": "topic"
+                      },
+                      {
+                        "key": "messaging.source.name",
+                        "type": "string",
+                        "value": "orders.events"
+                      },
+                      {
+                        "key": "messaging.system",
+                        "type": "string",
+                        "value": "kafka"
+                      },
+                      {
+                        "key": "peer.service",
+                        "type": "string",
+                        "value": "Apache Kafka: 5L6g3nShT-eMCtK--X86sw"
+                      },
+                      {
+                        "key": "spring.kafka.listener.id",
+                        "type": "string",
+                        "value": "org.springframework.kafka.KafkaListenerEndpointContainer#0-0"
+                      },
+                      {
+                        "key": "span.kind",
+                        "type": "string",
+                        "value": "consumer"
+                      },
+                      {
+                        "key": "internal.span.format",
+                        "type": "string",
+                        "value": "otlp"
+                      }
+                    ],
+                    "logs": [],
+                    "processID": "p3",
+                    "warnings": null
+                  },
+                  {
+                    "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                    "spanID": "1ed9b76c229262f6",
+                    "operationName": "inventory.events receive",
+                    "references": [
+                      {
+                        "refType": "CHILD_OF",
+                        "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                        "spanID": "28b07628beff8732"
+                      }
+                    ],
+                    "startTime": 1797569475543092,
+                    "duration": 286,
+                    "tags": [
+                      {
+                        "key": "otel.library.name",
+                        "type": "string",
+                        "value": "org.springframework.boot"
+                      },
+                      {
+                        "key": "otel.library.version",
+                        "type": "string",
+                        "value": "3.5.0"
+                      },
+                      {
+                        "key": "messaging.consumer.id",
+                        "type": "string",
+                        "value": "payment-service - consumer-payment-service-1"
+                      },
+                      {
+                        "key": "messaging.kafka.client_id",
+                        "type": "string",
+                        "value": "consumer-payment-service-1"
+                      },
+                      {
+                        "key": "messaging.kafka.consumer.group",
+                        "type": "string",
+                        "value": "payment-service"
+                      },
+                      {
+                        "key": "messaging.kafka.message.offset",
+                        "type": "string",
+                        "value": "100"
+                      },
+                      {
+                        "key": "messaging.kafka.source.partition",
+                        "type": "string",
+                        "value": "0"
+                      },
+                      {
+                        "key": "messaging.operation",
+                        "type": "string",
+                        "value": "receive"
+                      },
+                      {
+                        "key": "messaging.source.kind",
+                        "type": "string",
+                        "value": "topic"
+                      },
+                      {
+                        "key": "messaging.source.name",
+                        "type": "string",
+                        "value": "inventory.events"
+                      },
+                      {
+                        "key": "messaging.system",
+                        "type": "string",
+                        "value": "kafka"
+                      },
+                      {
+                        "key": "peer.service",
+                        "type": "string",
+                        "value": "Apache Kafka: 5L6g3nShT-eMCtK--X86sw"
+                      },
+                      {
+                        "key": "spring.kafka.listener.id",
+                        "type": "string",
+                        "value": "org.springframework.kafka.KafkaListenerEndpointContainer#0-0"
+                      },
+                      {
+                        "key": "span.kind",
+                        "type": "string",
+                        "value": "consumer"
+                      },
+                      {
+                        "key": "internal.span.format",
+                        "type": "string",
+                        "value": "otlp"
+                      }
+                    ],
+                    "logs": [],
+                    "processID": "p3",
+                    "warnings": [
+                      "clock skew adjustment disabled; not applying calculated delta of -3.026729ms"
+                    ]
+                  },
+                  {
+                    "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                    "spanID": "9e86c8c1ec8cdac4",
+                    "operationName": "inventory.events receive",
+                    "references": [
+                      {
+                        "refType": "CHILD_OF",
+                        "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                        "spanID": "28b07628beff8732"
+                      }
+                    ],
+                    "startTime": 1797569475543793,
+                    "duration": 4660,
+                    "tags": [
+                      {
+                        "key": "otel.library.name",
+                        "type": "string",
+                        "value": "org.springframework.boot"
+                      },
+                      {
+                        "key": "otel.library.version",
+                        "type": "string",
+                        "value": "3.5.0"
+                      },
+                      {
+                        "key": "messaging.consumer.id",
+                        "type": "string",
+                        "value": "order-service - consumer-order-service-1"
+                      },
+                      {
+                        "key": "messaging.kafka.client_id",
+                        "type": "string",
+                        "value": "consumer-order-service-1"
+                      },
+                      {
+                        "key": "messaging.kafka.consumer.group",
+                        "type": "string",
+                        "value": "order-service"
+                      },
+                      {
+                        "key": "messaging.kafka.message.offset",
+                        "type": "string",
+                        "value": "100"
+                      },
+                      {
+                        "key": "messaging.kafka.source.partition",
+                        "type": "string",
+                        "value": "0"
+                      },
+                      {
+                        "key": "messaging.operation",
+                        "type": "string",
+                        "value": "receive"
+                      },
+                      {
+                        "key": "messaging.source.kind",
+                        "type": "string",
+                        "value": "topic"
+                      },
+                      {
+                        "key": "messaging.source.name",
+                        "type": "string",
+                        "value": "inventory.events"
+                      },
+                      {
+                        "key": "messaging.system",
+                        "type": "string",
+                        "value": "kafka"
+                      },
+                      {
+                        "key": "peer.service",
+                        "type": "string",
+                        "value": "Apache Kafka: 5L6g3nShT-eMCtK--X86sw"
+                      },
+                      {
+                        "key": "spring.kafka.listener.id",
+                        "type": "string",
+                        "value": "org.springframework.kafka.KafkaListenerEndpointContainer#0-0"
+                      },
+                      {
+                        "key": "span.kind",
+                        "type": "string",
+                        "value": "consumer"
+                      },
+                      {
+                        "key": "internal.span.format",
+                        "type": "string",
+                        "value": "otlp"
+                      }
+                    ],
+                    "logs": [],
+                    "processID": "p4",
+                    "warnings": null
+                  },
+                  {
+                    "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                    "spanID": "459f5b95e3945860",
+                    "operationName": "payments.events receive",
+                    "references": [
+                      {
+                        "refType": "CHILD_OF",
+                        "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                        "spanID": "30d08b7e0bfc9237"
+                      }
+                    ],
+                    "startTime": 1797569475504338,
+                    "duration": 5044,
+                    "tags": [
+                      {
+                        "key": "otel.library.name",
+                        "type": "string",
+                        "value": "org.springframework.boot"
+                      },
+                      {
+                        "key": "otel.library.version",
+                        "type": "string",
+                        "value": "3.5.0"
+                      },
+                      {
+                        "key": "messaging.consumer.id",
+                        "type": "string",
+                        "value": "order-service - consumer-order-service-1"
+                      },
+                      {
+                        "key": "messaging.kafka.client_id",
+                        "type": "string",
+                        "value": "consumer-order-service-1"
+                      },
+                      {
+                        "key": "messaging.kafka.consumer.group",
+                        "type": "string",
+                        "value": "order-service"
+                      },
+                      {
+                        "key": "messaging.kafka.message.offset",
+                        "type": "string",
+                        "value": "106"
+                      },
+                      {
+                        "key": "messaging.kafka.source.partition",
+                        "type": "string",
+                        "value": "0"
+                      },
+                      {
+                        "key": "messaging.operation",
+                        "type": "string",
+                        "value": "receive"
+                      },
+                      {
+                        "key": "messaging.source.kind",
+                        "type": "string",
+                        "value": "topic"
+                      },
+                      {
+                        "key": "messaging.source.name",
+                        "type": "string",
+                        "value": "payments.events"
+                      },
+                      {
+                        "key": "messaging.system",
+                        "type": "string",
+                        "value": "kafka"
+                      },
+                      {
+                        "key": "peer.service",
+                        "type": "string",
+                        "value": "Apache Kafka: 5L6g3nShT-eMCtK--X86sw"
+                      },
+                      {
+                        "key": "spring.kafka.listener.id",
+                        "type": "string",
+                        "value": "org.springframework.kafka.KafkaListenerEndpointContainer#0-0"
+                      },
+                      {
+                        "key": "span.kind",
+                        "type": "string",
+                        "value": "consumer"
+                      },
+                      {
+                        "key": "internal.span.format",
+                        "type": "string",
+                        "value": "otlp"
+                      }
+                    ],
+                    "logs": [],
+                    "processID": "p4",
+                    "warnings": null
+                  },
+                  {
+                    "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                    "spanID": "f4b3e06fa9fe816b",
+                    "operationName": "orders.events send",
+                    "references": [
+                      {
+                        "refType": "CHILD_OF",
+                        "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                        "spanID": "0ff0d766277f2ee5"
+                      }
+                    ],
+                    "startTime": 1797569475451651,
+                    "duration": 8796,
+                    "tags": [
+                      {
+                        "key": "otel.library.name",
+                        "type": "string",
+                        "value": "org.springframework.boot"
+                      },
+                      {
+                        "key": "otel.library.version",
+                        "type": "string",
+                        "value": "3.5.0"
+                      },
+                      {
+                        "key": "messaging.destination.kind",
+                        "type": "string",
+                        "value": "topic"
+                      },
+                      {
+                        "key": "messaging.destination.name",
+                        "type": "string",
+                        "value": "orders.events"
+                      },
+                      {
+                        "key": "messaging.operation",
+                        "type": "string",
+                        "value": "publish"
+                      },
+                      {
+                        "key": "messaging.system",
+                        "type": "string",
+                        "value": "kafka"
+                      },
+                      {
+                        "key": "peer.service",
+                        "type": "string",
+                        "value": "Apache Kafka: 5L6g3nShT-eMCtK--X86sw"
+                      },
+                      {
+                        "key": "spring.kafka.template.name",
+                        "type": "string",
+                        "value": "kafkaTemplate"
+                      },
+                      {
+                        "key": "span.kind",
+                        "type": "string",
+                        "value": "producer"
+                      },
+                      {
+                        "key": "internal.span.format",
+                        "type": "string",
+                        "value": "otlp"
+                      }
+                    ],
+                    "logs": [],
+                    "processID": "p4",
+                    "warnings": null
+                  },
+                  {
+                    "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                    "spanID": "aa5ab168b43f9528",
+                    "operationName": "shipping.events receive",
+                    "references": [
+                      {
+                        "refType": "CHILD_OF",
+                        "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                        "spanID": "4fe0e2d773f4357f"
+                      }
+                    ],
+                    "startTime": 1797569476053315,
+                    "duration": 5414,
+                    "tags": [
+                      {
+                        "key": "otel.library.name",
+                        "type": "string",
+                        "value": "org.springframework.boot"
+                      },
+                      {
+                        "key": "otel.library.version",
+                        "type": "string",
+                        "value": "3.5.0"
+                      },
+                      {
+                        "key": "messaging.consumer.id",
+                        "type": "string",
+                        "value": "order-service - consumer-order-service-1"
+                      },
+                      {
+                        "key": "messaging.kafka.client_id",
+                        "type": "string",
+                        "value": "consumer-order-service-1"
+                      },
+                      {
+                        "key": "messaging.kafka.consumer.group",
+                        "type": "string",
+                        "value": "order-service"
+                      },
+                      {
+                        "key": "messaging.kafka.message.offset",
+                        "type": "string",
+                        "value": "86"
+                      },
+                      {
+                        "key": "messaging.kafka.source.partition",
+                        "type": "string",
+                        "value": "0"
+                      },
+                      {
+                        "key": "messaging.operation",
+                        "type": "string",
+                        "value": "receive"
+                      },
+                      {
+                        "key": "messaging.source.kind",
+                        "type": "string",
+                        "value": "topic"
+                      },
+                      {
+                        "key": "messaging.source.name",
+                        "type": "string",
+                        "value": "shipping.events"
+                      },
+                      {
+                        "key": "messaging.system",
+                        "type": "string",
+                        "value": "kafka"
+                      },
+                      {
+                        "key": "peer.service",
+                        "type": "string",
+                        "value": "Apache Kafka: 5L6g3nShT-eMCtK--X86sw"
+                      },
+                      {
+                        "key": "spring.kafka.listener.id",
+                        "type": "string",
+                        "value": "org.springframework.kafka.KafkaListenerEndpointContainer#0-0"
+                      },
+                      {
+                        "key": "span.kind",
+                        "type": "string",
+                        "value": "consumer"
+                      },
+                      {
+                        "key": "internal.span.format",
+                        "type": "string",
+                        "value": "otlp"
+                      }
+                    ],
+                    "logs": [],
+                    "processID": "p4",
+                    "warnings": null
+                  },
+                  {
+                    "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                    "spanID": "91c7bc8e0286ef55",
+                    "operationName": "http post /orders",
+                    "references": [],
+                    "startTime": 1797569475167369,
+                    "duration": 13584,
+                    "tags": [
+                      {
+                        "key": "otel.library.name",
+                        "type": "string",
+                        "value": "org.springframework.boot"
+                      },
+                      {
+                        "key": "otel.library.version",
+                        "type": "string",
+                        "value": "3.5.0"
+                      },
+                      {
+                        "key": "exception",
+                        "type": "string",
+                        "value": "none"
+                      },
+                      {
+                        "key": "http.url",
+                        "type": "string",
+                        "value": "/orders"
+                      },
+                      {
+                        "key": "method",
+                        "type": "string",
+                        "value": "POST"
+                      },
+                      {
+                        "key": "outcome",
+                        "type": "string",
+                        "value": "SUCCESS"
+                      },
+                      {
+                        "key": "status",
+                        "type": "string",
+                        "value": "201"
+                      },
+                      {
+                        "key": "uri",
+                        "type": "string",
+                        "value": "/orders"
+                      },
+                      {
+                        "key": "span.kind",
+                        "type": "string",
+                        "value": "server"
+                      },
+                      {
+                        "key": "internal.span.format",
+                        "type": "string",
+                        "value": "otlp"
+                      }
+                    ],
+                    "logs": [],
+                    "processID": "p4",
+                    "warnings": null
+                  },
+                  {
+                    "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                    "spanID": "0ff0d766277f2ee5",
+                    "operationName": "outbox-publish",
+                    "references": [
+                      {
+                        "refType": "CHILD_OF",
+                        "traceID": "33a6fd5cda5ba6818b1067b46810bfae",
+                        "spanID": "91c7bc8e0286ef55"
+                      }
+                    ],
+                    "startTime": 1797569475451408,
+                    "duration": 8782,
+                    "tags": [
+                      {
+                        "key": "otel.library.name",
+                        "type": "string",
+                        "value": "org.springframework.boot"
+                      },
+                      {
+                        "key": "otel.library.version",
+                        "type": "string",
+                        "value": "3.5.0"
+                      },
+                      {
+                        "key": "span.kind",
+                        "type": "string",
+                        "value": "internal"
+                      },
+                      {
+                        "key": "internal.span.format",
+                        "type": "string",
+                        "value": "otlp"
+                      }
+                    ],
+                    "logs": [],
+                    "processID": "p4",
+                    "warnings": [
+                      "clock skew adjustment disabled; not applying calculated delta of -281.63773ms"
+                    ]
+                  }
+                ],
+                "processes": {
+                  "p1": {
+                    "serviceName": "inventory-service",
+                    "tags": [
+                      {
+                        "key": "telemetry.sdk.language",
+                        "type": "string",
+                        "value": "java"
+                      },
+                      {
+                        "key": "telemetry.sdk.name",
+                        "type": "string",
+                        "value": "opentelemetry"
+                      },
+                      {
+                        "key": "telemetry.sdk.version",
+                        "type": "string",
+                        "value": "1.49.0"
+                      }
+                    ]
+                  },
+                  "p2": {
+                    "serviceName": "shipping-service",
+                    "tags": [
+                      {
+                        "key": "telemetry.sdk.language",
+                        "type": "string",
+                        "value": "java"
+                      },
+                      {
+                        "key": "telemetry.sdk.name",
+                        "type": "string",
+                        "value": "opentelemetry"
+                      },
+                      {
+                        "key": "telemetry.sdk.version",
+                        "type": "string",
+                        "value": "1.49.0"
+                      }
+                    ]
+                  },
+                  "p3": {
+                    "serviceName": "payment-service",
+                    "tags": [
+                      {
+                        "key": "telemetry.sdk.language",
+                        "type": "string",
+                        "value": "java"
+                      },
+                      {
+                        "key": "telemetry.sdk.name",
+                        "type": "string",
+                        "value": "opentelemetry"
+                      },
+                      {
+                        "key": "telemetry.sdk.version",
+                        "type": "string",
+                        "value": "1.49.0"
+                      }
+                    ]
+                  },
+                  "p4": {
+                    "serviceName": "order-service",
+                    "tags": [
+                      {
+                        "key": "telemetry.sdk.language",
+                        "type": "string",
+                        "value": "java"
+                      },
+                      {
+                        "key": "telemetry.sdk.name",
+                        "type": "string",
+                        "value": "opentelemetry"
+                      },
+                      {
+                        "key": "telemetry.sdk.version",
+                        "type": "string",
+                        "value": "1.49.0"
+                      }
+                    ]
+                  }
+                },
+                "warnings": null
+              }
+            ],
+            "total": 0,
+            "limit": 0,
+            "offset": 0,
+            "errors": null
+          }
+        }
+      },
+      "detector_results": {
+        "D1": {
+          "detector": "D1_OPERATIONAL_COMBINED",
+          "verdict": "NO_ALERT",
+          "counter_verdict": "NO_ALERT",
+          "trace_verdict": "NO_ALERT",
+          "operational_alerts": [],
+          "coverage_gaps": [],
+          "trace_error_count": 0,
+          "missing_trace_services": [],
+          "scope": "Operational counters and trace error signals"
+        },
+        "D2": {
+          "detector": "D2",
+          "detector_version": "2.0",
+          "verdict": "ALERT",
+          "counts": {
+            "PASS": 7,
+            "FAIL": 1,
+            "UNKNOWN": 0
+          },
+          "checks": [
+            {
+              "id": "D2_ORDER_COUNT",
+              "expected": 1,
+              "observed": 1,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D2_PAYMENT_COUNT",
+              "expected": 1,
+              "observed": 1,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D2_TERMINAL_STATUS",
+              "expected": true,
+              "observed": true,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D2_ORDER_ARITHMETIC",
+              "expected": "344.90",
+              "observed": "349.90",
+              "verdict": "FAIL"
+            },
+            {
+              "id": "D2_PAYMENT_AMOUNT",
+              "expected": "349.90",
+              "observed": "349.90",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D2_CONFIRMED_PAYMENT",
+              "expected": "AUTHORIZED",
+              "observed": "AUTHORIZED",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D2_CONFIRMED_SHIPMENT",
+              "expected": [
+                "CREATED"
+              ],
+              "observed": [
+                "CREATED"
+              ],
+              "verdict": "PASS"
+            },
+            {
+              "id": "D2_RESERVATION_QUANTITY",
+              "expected": {
+                "P100": 5
+              },
+              "observed": {
+                "P100": 5
+              },
+              "verdict": "PASS"
+            }
+          ]
+        },
+        "D3": {
+          "detector": "D3",
+          "detector_version": "2.0",
+          "verdict": "ALERT",
+          "counts": {
+            "PASS": 9,
+            "FAIL": 2,
+            "UNKNOWN": 0
+          },
+          "checks": [
+            {
+              "id": "D3_COUNT_InventoryReserved",
+              "expected": 1,
+              "observed": 1,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_COUNT_OrderCreated",
+              "expected": 1,
+              "observed": 1,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_COUNT_OrderShipped",
+              "expected": 1,
+              "observed": 1,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_COUNT_PaymentAuthorized",
+              "expected": 1,
+              "observed": 1,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_VALID_WORKFLOW",
+              "expected": true,
+              "observed": true,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_CREATED_ARITHMETIC",
+              "expected": "344.90",
+              "observed": "349.90",
+              "verdict": "FAIL"
+            },
+            {
+              "id": "D3_AUTHORIZED_ARITHMETIC",
+              "expected": "344.90",
+              "observed": "349.90",
+              "verdict": "FAIL"
+            },
+            {
+              "id": "D3_PAYMENT_AMOUNT_AGREEMENT",
+              "expected": "349.90",
+              "observed": "349.90",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_ITEM_AGREEMENT",
+              "expected": {
+                "P100": [
+                  5,
+                  "68.98"
+                ]
+              },
+              "observed": {
+                "P100": [
+                  5,
+                  "68.98"
+                ]
+              },
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_AUTHORIZATION_ID_PRESENT",
+              "expected": true,
+              "observed": true,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_SHIPMENT_ID_PRESENT",
+              "expected": true,
+              "observed": true,
+              "verdict": "PASS"
+            }
+          ],
+          "inferred_outcome": "SUCCESS"
+        },
+        "D4": {
+          "detector": "D4",
+          "detector_version": "2.0",
+          "verdict": "ALERT",
+          "counts": {
+            "PASS": 26,
+            "FAIL": 3,
+            "UNKNOWN": 0
+          },
+          "checks": [
+            {
+              "id": "D2_ORDER_COUNT",
+              "expected": 1,
+              "observed": 1,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D2_PAYMENT_COUNT",
+              "expected": 1,
+              "observed": 1,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D2_TERMINAL_STATUS",
+              "expected": true,
+              "observed": true,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D2_ORDER_ARITHMETIC",
+              "expected": "344.90",
+              "observed": "349.90",
+              "verdict": "FAIL"
+            },
+            {
+              "id": "D2_PAYMENT_AMOUNT",
+              "expected": "349.90",
+              "observed": "349.90",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D2_CONFIRMED_PAYMENT",
+              "expected": "AUTHORIZED",
+              "observed": "AUTHORIZED",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D2_CONFIRMED_SHIPMENT",
+              "expected": [
+                "CREATED"
+              ],
+              "observed": [
+                "CREATED"
+              ],
+              "verdict": "PASS"
+            },
+            {
+              "id": "D2_RESERVATION_QUANTITY",
+              "expected": {
+                "P100": 5
+              },
+              "observed": {
+                "P100": 5
+              },
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_COUNT_InventoryReserved",
+              "expected": 1,
+              "observed": 1,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_COUNT_OrderCreated",
+              "expected": 1,
+              "observed": 1,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_COUNT_OrderShipped",
+              "expected": 1,
+              "observed": 1,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_COUNT_PaymentAuthorized",
+              "expected": 1,
+              "observed": 1,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_VALID_WORKFLOW",
+              "expected": true,
+              "observed": true,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_CREATED_ARITHMETIC",
+              "expected": "344.90",
+              "observed": "349.90",
+              "verdict": "FAIL"
+            },
+            {
+              "id": "D3_AUTHORIZED_ARITHMETIC",
+              "expected": "344.90",
+              "observed": "349.90",
+              "verdict": "FAIL"
+            },
+            {
+              "id": "D3_PAYMENT_AMOUNT_AGREEMENT",
+              "expected": "349.90",
+              "observed": "349.90",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_ITEM_AGREEMENT",
+              "expected": {
+                "P100": [
+                  5,
+                  "68.98"
+                ]
+              },
+              "observed": {
+                "P100": [
+                  5,
+                  "68.98"
+                ]
+              },
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_AUTHORIZATION_ID_PRESENT",
+              "expected": true,
+              "observed": true,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_SHIPMENT_ID_PRESENT",
+              "expected": true,
+              "observed": true,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D4_ORDER_CUSTOMER",
+              "expected": "f2e102d0-d300-4884-b2b1-17ae5fa8b12a",
+              "observed": "f2e102d0-d300-4884-b2b1-17ae5fa8b12a",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D4_ORDER_AMOUNT",
+              "expected": "349.90",
+              "observed": "349.90",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D4_ORDER_ITEMS",
+              "expected": {
+                "P100": [
+                  5,
+                  "68.98"
+                ]
+              },
+              "observed": {
+                "P100": [
+                  5,
+                  "68.98"
+                ]
+              },
+              "verdict": "PASS"
+            },
+            {
+              "id": "D4_PAYMENT_AMOUNT",
+              "expected": "349.90",
+              "observed": "349.90",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D4_PAYMENT_ID",
+              "expected": "c1619483-d04f-42b7-b0c3-ed02918f35cb",
+              "observed": "c1619483-d04f-42b7-b0c3-ed02918f35cb",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D4_AUTHORIZED_ITEMS",
+              "expected": {
+                "P100": [
+                  5,
+                  "68.98"
+                ]
+              },
+              "observed": {
+                "P100": [
+                  5,
+                  "68.98"
+                ]
+              },
+              "verdict": "PASS"
+            },
+            {
+              "id": "D4_SHIPMENT_ID",
+              "expected": "6cc6e03e-edb3-4dc7-9e64-151c23f55cb9",
+              "observed": "6cc6e03e-edb3-4dc7-9e64-151c23f55cb9",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D4_ORDER_OUTCOME",
+              "expected": "CONFIRMED",
+              "observed": "CONFIRMED",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D4_PAYMENT_OUTCOME",
+              "expected": "AUTHORIZED",
+              "observed": "AUTHORIZED",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D4_SHIPMENT_OUTCOME",
+              "expected": [
+                "CREATED"
+              ],
+              "observed": [
+                "CREATED"
+              ],
+              "verdict": "PASS"
+            }
+          ],
+          "inferred_outcome": "SUCCESS"
+        },
+        "D5": {
+          "detector": "D5",
+          "detector_version": "2.0",
+          "verdict": "ALERT",
+          "counts": {
+            "PASS": 32,
+            "FAIL": 7,
+            "UNKNOWN": 0
+          },
+          "checks": [
+            {
+              "id": "D2_ORDER_COUNT",
+              "expected": 1,
+              "observed": 1,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D2_PAYMENT_COUNT",
+              "expected": 1,
+              "observed": 1,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D2_TERMINAL_STATUS",
+              "expected": true,
+              "observed": true,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D2_ORDER_ARITHMETIC",
+              "expected": "344.90",
+              "observed": "349.90",
+              "verdict": "FAIL"
+            },
+            {
+              "id": "D2_PAYMENT_AMOUNT",
+              "expected": "349.90",
+              "observed": "349.90",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D2_CONFIRMED_PAYMENT",
+              "expected": "AUTHORIZED",
+              "observed": "AUTHORIZED",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D2_CONFIRMED_SHIPMENT",
+              "expected": [
+                "CREATED"
+              ],
+              "observed": [
+                "CREATED"
+              ],
+              "verdict": "PASS"
+            },
+            {
+              "id": "D2_RESERVATION_QUANTITY",
+              "expected": {
+                "P100": 5
+              },
+              "observed": {
+                "P100": 5
+              },
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_COUNT_InventoryReserved",
+              "expected": 1,
+              "observed": 1,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_COUNT_OrderCreated",
+              "expected": 1,
+              "observed": 1,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_COUNT_OrderShipped",
+              "expected": 1,
+              "observed": 1,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_COUNT_PaymentAuthorized",
+              "expected": 1,
+              "observed": 1,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_VALID_WORKFLOW",
+              "expected": true,
+              "observed": true,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_CREATED_ARITHMETIC",
+              "expected": "344.90",
+              "observed": "349.90",
+              "verdict": "FAIL"
+            },
+            {
+              "id": "D3_AUTHORIZED_ARITHMETIC",
+              "expected": "344.90",
+              "observed": "349.90",
+              "verdict": "FAIL"
+            },
+            {
+              "id": "D3_PAYMENT_AMOUNT_AGREEMENT",
+              "expected": "349.90",
+              "observed": "349.90",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_ITEM_AGREEMENT",
+              "expected": {
+                "P100": [
+                  5,
+                  "68.98"
+                ]
+              },
+              "observed": {
+                "P100": [
+                  5,
+                  "68.98"
+                ]
+              },
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_AUTHORIZATION_ID_PRESENT",
+              "expected": true,
+              "observed": true,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D3_SHIPMENT_ID_PRESENT",
+              "expected": true,
+              "observed": true,
+              "verdict": "PASS"
+            },
+            {
+              "id": "D4_ORDER_CUSTOMER",
+              "expected": "f2e102d0-d300-4884-b2b1-17ae5fa8b12a",
+              "observed": "f2e102d0-d300-4884-b2b1-17ae5fa8b12a",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D4_ORDER_AMOUNT",
+              "expected": "349.90",
+              "observed": "349.90",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D4_ORDER_ITEMS",
+              "expected": {
+                "P100": [
+                  5,
+                  "68.98"
+                ]
+              },
+              "observed": {
+                "P100": [
+                  5,
+                  "68.98"
+                ]
+              },
+              "verdict": "PASS"
+            },
+            {
+              "id": "D4_PAYMENT_AMOUNT",
+              "expected": "349.90",
+              "observed": "349.90",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D4_PAYMENT_ID",
+              "expected": "c1619483-d04f-42b7-b0c3-ed02918f35cb",
+              "observed": "c1619483-d04f-42b7-b0c3-ed02918f35cb",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D4_AUTHORIZED_ITEMS",
+              "expected": {
+                "P100": [
+                  5,
+                  "68.98"
+                ]
+              },
+              "observed": {
+                "P100": [
+                  5,
+                  "68.98"
+                ]
+              },
+              "verdict": "PASS"
+            },
+            {
+              "id": "D4_SHIPMENT_ID",
+              "expected": "6cc6e03e-edb3-4dc7-9e64-151c23f55cb9",
+              "observed": "6cc6e03e-edb3-4dc7-9e64-151c23f55cb9",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D4_ORDER_OUTCOME",
+              "expected": "CONFIRMED",
+              "observed": "CONFIRMED",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D4_PAYMENT_OUTCOME",
+              "expected": "AUTHORIZED",
+              "observed": "AUTHORIZED",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D4_SHIPMENT_OUTCOME",
+              "expected": [
+                "CREATED"
+              ],
+              "observed": [
+                "CREATED"
+              ],
+              "verdict": "PASS"
+            },
+            {
+              "id": "D5_ORIGINAL_CUSTOMER",
+              "expected": "f2e102d0-d300-4884-b2b1-17ae5fa8b12a",
+              "observed": "f2e102d0-d300-4884-b2b1-17ae5fa8b12a",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D5_ORIGINAL_ORDER_ITEMS",
+              "expected": {
+                "P100": [
+                  5,
+                  "68.98"
+                ]
+              },
+              "observed": {
+                "P100": [
+                  5,
+                  "68.98"
+                ]
+              },
+              "verdict": "PASS"
+            },
+            {
+              "id": "D5_ORIGINAL_ORDER_TOTAL",
+              "expected": "344.90",
+              "observed": "349.90",
+              "verdict": "FAIL"
+            },
+            {
+              "id": "D5_ORIGINAL_RESERVATION",
+              "expected": {
+                "P100": 5
+              },
+              "observed": {
+                "P100": 5
+              },
+              "verdict": "PASS"
+            },
+            {
+              "id": "D5_ORIGINAL_PAYMENT_AMOUNT",
+              "expected": "344.90",
+              "observed": "349.90",
+              "verdict": "FAIL"
+            },
+            {
+              "id": "D5_CREATED_CUSTOMER",
+              "expected": "f2e102d0-d300-4884-b2b1-17ae5fa8b12a",
+              "observed": "f2e102d0-d300-4884-b2b1-17ae5fa8b12a",
+              "verdict": "PASS"
+            },
+            {
+              "id": "D5_CREATED_ITEMS",
+              "expected": {
+                "P100": [
+                  5,
+                  "68.98"
+                ]
+              },
+              "observed": {
+                "P100": [
+                  5,
+                  "68.98"
+                ]
+              },
+              "verdict": "PASS"
+            },
+            {
+              "id": "D5_CREATED_TOTAL",
+              "expected": "344.90",
+              "observed": "349.90",
+              "verdict": "FAIL"
+            },
+            {
+              "id": "D5_AUTHORIZED_AMOUNT",
+              "expected": "344.90",
+              "observed": "349.90",
+              "verdict": "FAIL"
+            },
+            {
+              "id": "D5_AUTHORIZED_ITEMS",
+              "expected": {
+                "P100": [
+                  5,
+                  "68.98"
+                ]
+              },
+              "observed": {
+                "P100": [
+                  5,
+                  "68.98"
+                ]
+              },
+              "verdict": "PASS"
+            }
+          ]
+        }
+      },
+      "detector_eligibility": {
+        "D1": {
+          "detector": "D1",
+          "eligibility_version": "1.1",
+          "classification": "COMPLETE",
+          "required_evidence": [
+            "counters",
+            "traces"
+          ],
+          "available_evidence": [
+            "counters",
+            "traces"
+          ],
+          "missing_evidence": [],
+          "final_evaluation_due": true,
+          "reported_verdict": "NO_ALERT",
+          "effective_verdict": "NO_ALERT",
+          "policy_violation": false,
+          "complete_evidence_eligible": true
+        },
+        "D2": {
+          "detector": "D2",
+          "eligibility_version": "1.1",
+          "classification": "COMPLETE",
+          "required_evidence": [
+            "state"
+          ],
+          "available_evidence": [
+            "state"
+          ],
+          "missing_evidence": [],
+          "final_evaluation_due": true,
+          "reported_verdict": "ALERT",
+          "effective_verdict": "ALERT",
+          "policy_violation": false,
+          "complete_evidence_eligible": true
+        },
+        "D3": {
+          "detector": "D3",
+          "eligibility_version": "1.1",
+          "classification": "COMPLETE",
+          "required_evidence": [
+            "events"
+          ],
+          "available_evidence": [
+            "events"
+          ],
+          "missing_evidence": [],
+          "final_evaluation_due": true,
+          "reported_verdict": "ALERT",
+          "effective_verdict": "ALERT",
+          "policy_violation": false,
+          "complete_evidence_eligible": true
+        },
+        "D4": {
+          "detector": "D4",
+          "eligibility_version": "1.1",
+          "classification": "COMPLETE",
+          "required_evidence": [
+            "events",
+            "state"
+          ],
+          "available_evidence": [
+            "events",
+            "state"
+          ],
+          "missing_evidence": [],
+          "final_evaluation_due": true,
+          "reported_verdict": "ALERT",
+          "effective_verdict": "ALERT",
+          "policy_violation": false,
+          "complete_evidence_eligible": true
+        },
+        "D5": {
+          "detector": "D5",
+          "eligibility_version": "1.1",
+          "classification": "COMPLETE",
+          "required_evidence": [
+            "events",
+            "intent",
+            "state"
+          ],
+          "available_evidence": [
+            "events",
+            "intent",
+            "state"
+          ],
+          "missing_evidence": [],
+          "final_evaluation_due": true,
+          "reported_verdict": "ALERT",
+          "effective_verdict": "ALERT",
+          "policy_violation": false,
+          "complete_evidence_eligible": true
+        }
+      },
+      "detector_verdicts": {
+        "D1": "NO_ALERT",
+        "D2": "ALERT",
+        "D3": "ALERT",
+        "D4": "ALERT",
+        "D5": "ALERT"
+      },
+      "oracle": {
+        "oracle_version": "2.1",
+        "expected_outcome": "SUCCESS",
+        "final_evaluation_due": true,
+        "verdict": "CORRUPTED",
+        "counts": {
+          "PASS": 24,
+          "FAIL": 4,
+          "UNKNOWN": 0
+        },
+        "checks": [
+          {
+            "id": "B01",
+            "description": "Exactly one order",
+            "expected": 1,
+            "observed": 1,
+            "verdict": "PASS"
+          },
+          {
+            "id": "B02",
+            "description": "Original customer preserved",
+            "expected": "f2e102d0-d300-4884-b2b1-17ae5fa8b12a",
+            "observed": "f2e102d0-d300-4884-b2b1-17ae5fa8b12a",
+            "verdict": "PASS"
+          },
+          {
+            "id": "B03",
+            "description": "Expected order status",
+            "expected": "CONFIRMED",
+            "observed": "CONFIRMED",
+            "verdict": "PASS"
+          },
+          {
+            "id": "B04",
+            "description": "Original order items preserved",
+            "expected": {
+              "P100": [
+                5,
+                "68.98"
+              ]
+            },
+            "observed": {
+              "P100": [
+                5,
+                "68.98"
+              ]
+            },
+            "verdict": "PASS"
+          },
+          {
+            "id": "B05",
+            "description": "Order total matches original request",
+            "expected": "344.90",
+            "observed": "349.90",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "B06",
+            "description": "Exactly one payment record",
+            "expected": 1,
+            "observed": 1,
+            "verdict": "PASS"
+          },
+          {
+            "id": "B07",
+            "description": "Recorded payment amount",
+            "expected": "344.90",
+            "observed": "349.90",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "B08",
+            "description": "Expected payment status",
+            "expected": "AUTHORIZED",
+            "observed": "AUTHORIZED",
+            "verdict": "PASS"
+          },
+          {
+            "id": "B09",
+            "description": "Expected reservation quantities",
+            "expected": {
+              "P100": 5
+            },
+            "observed": {
+              "P100": 5
+            },
+            "verdict": "PASS"
+          },
+          {
+            "id": "B10",
+            "description": "Expected shipment count",
+            "expected": 1,
+            "observed": 1,
+            "verdict": "PASS"
+          },
+          {
+            "id": "B11",
+            "description": "Expected shipment status",
+            "expected": "CREATED",
+            "observed": "CREATED",
+            "verdict": "PASS"
+          },
+          {
+            "id": "E_COUNT_InventoryReleased",
+            "description": "Logical count of InventoryReleased",
+            "expected": 0,
+            "observed": 0,
+            "verdict": "PASS"
+          },
+          {
+            "id": "E_COUNT_InventoryReserved",
+            "description": "Logical count of InventoryReserved",
+            "expected": 1,
+            "observed": 1,
+            "verdict": "PASS"
+          },
+          {
+            "id": "E_COUNT_OrderCreated",
+            "description": "Logical count of OrderCreated",
+            "expected": 1,
+            "observed": 1,
+            "verdict": "PASS"
+          },
+          {
+            "id": "E_COUNT_OrderShipped",
+            "description": "Logical count of OrderShipped",
+            "expected": 1,
+            "observed": 1,
+            "verdict": "PASS"
+          },
+          {
+            "id": "E_COUNT_OutOfStock",
+            "description": "Logical count of OutOfStock",
+            "expected": 0,
+            "observed": 0,
+            "verdict": "PASS"
+          },
+          {
+            "id": "E_COUNT_PaymentAuthorized",
+            "description": "Logical count of PaymentAuthorized",
+            "expected": 1,
+            "observed": 1,
+            "verdict": "PASS"
+          },
+          {
+            "id": "E_COUNT_PaymentFailed",
+            "description": "Logical count of PaymentFailed",
+            "expected": 0,
+            "observed": 0,
+            "verdict": "PASS"
+          },
+          {
+            "id": "E_COUNT_PaymentRefunded",
+            "description": "Logical count of PaymentRefunded",
+            "expected": 0,
+            "observed": 0,
+            "verdict": "PASS"
+          },
+          {
+            "id": "E_COUNT_ShipmentFailed",
+            "description": "Logical count of ShipmentFailed",
+            "expected": 0,
+            "observed": 0,
+            "verdict": "PASS"
+          },
+          {
+            "id": "E01",
+            "description": "OrderCreated customer",
+            "expected": "f2e102d0-d300-4884-b2b1-17ae5fa8b12a",
+            "observed": "f2e102d0-d300-4884-b2b1-17ae5fa8b12a",
+            "verdict": "PASS"
+          },
+          {
+            "id": "E02",
+            "description": "OrderCreated original items",
+            "expected": {
+              "P100": [
+                5,
+                "68.98"
+              ]
+            },
+            "observed": {
+              "P100": [
+                5,
+                "68.98"
+              ]
+            },
+            "verdict": "PASS"
+          },
+          {
+            "id": "E03",
+            "description": "OrderCreated original total",
+            "expected": "344.90",
+            "observed": "349.90",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "E04",
+            "description": "Authorized payment amount",
+            "expected": "344.90",
+            "observed": "349.90",
+            "verdict": "FAIL"
+          },
+          {
+            "id": "E05",
+            "description": "PaymentAuthorized original items",
+            "expected": {
+              "P100": [
+                5,
+                "68.98"
+              ]
+            },
+            "observed": {
+              "P100": [
+                5,
+                "68.98"
+              ]
+            },
+            "verdict": "PASS"
+          },
+          {
+            "id": "E06",
+            "description": "Authorization payment identity",
+            "expected": "c1619483-d04f-42b7-b0c3-ed02918f35cb",
+            "observed": "c1619483-d04f-42b7-b0c3-ed02918f35cb",
+            "verdict": "PASS"
+          },
+          {
+            "id": "E08",
+            "description": "Shipment identity",
+            "expected": "6cc6e03e-edb3-4dc7-9e64-151c23f55cb9",
+            "observed": "6cc6e03e-edb3-4dc7-9e64-151c23f55cb9",
+            "verdict": "PASS"
+          },
+          {
+            "id": "S01",
+            "description": "Expected final stock",
+            "expected": {
+              "P200": 5,
+              "P100": 3744
+            },
+            "observed": {
+              "P200": 5,
+              "P100": 3744
+            },
+            "verdict": "PASS"
+          }
+        ],
+        "scope": "Recorded business-state correctness; not actual monetary settlement"
+      },
+      "oracle_verdict": "CORRUPTED",
+      "evaluation_costs": {
+        "D1_COUNTERS": {
+          "wall_time_ns": 101250,
+          "cpu_time_ns": 100000,
+          "measurement_scope": "Offline evaluation only"
+        },
+        "D1_COMBINATION": {
+          "wall_time_ns": 3209,
+          "cpu_time_ns": 2000,
+          "measurement_scope": "Offline evaluation only"
+        },
+        "D2": {
+          "wall_time_ns": 91375,
+          "cpu_time_ns": 91000,
+          "measurement_scope": "Offline evaluation only"
+        },
+        "D3": {
+          "wall_time_ns": 96708,
+          "cpu_time_ns": 96000,
+          "measurement_scope": "Offline evaluation only"
+        },
+        "D4": {
+          "wall_time_ns": 339417,
+          "cpu_time_ns": 326000,
+          "measurement_scope": "Offline evaluation only"
+        },
+        "D5": {
+          "wall_time_ns": 272375,
+          "cpu_time_ns": 266000,
+          "measurement_scope": "Offline evaluation only"
+        },
+        "ORACLE": {
+          "wall_time_ns": 104833,
+          "cpu_time_ns": 104000,
+          "measurement_scope": "Offline evaluation only"
+        }
+      },
+      "evaluation_errors": {},
+      "final_evaluation_due": true
+    },
+    "validity": {
+      "classification_version": "1.0",
+      "inputs": {
+        "environment_valid": true,
+        "intent_verified": true,
+        "submission_outcome": "ACCEPTED",
+        "observation_completed": true,
+        "fault_activation": "ACTIVATED",
+        "oracle_verdict": "CORRUPTED",
+        "detector_evidence_complete": true,
+        "protocol_deviation": false
+      },
+      "execution_valid": true,
+      "oracle_resolved": true,
+      "disposition": "VALID_CORRUPTED",
+      "flags": [],
+      "retain_attempt": true,
+      "ground_truth_eligible": true
+    },
+    "execution_error": null,
+    "restoration_required": true,
+    "restoration_verified": true,
+    "readiness_execution_completed": true,
+    "formal_analysis_eligible": false
+  },
+  "elapsed_seconds": 98.42753320746124,
+  "finished_at": "2026-12-18T04:52:23.328479+00:00",
+  "formal_analysis_eligible": false
+}

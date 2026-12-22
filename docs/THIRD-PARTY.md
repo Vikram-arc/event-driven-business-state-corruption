@@ -1,0 +1,3 @@
+# External dependencies and licensing scope
+
+Original software is Apache-2.0; original datasets are CC-BY-4.0. Existing third-party notices and applicable licenses remain in force. Maven POMs and Python lock files identify external dependencies, including Spring Boot, Kafka, Confluent serializers, Avro, Micrometer, OpenTelemetry, PostgreSQL and analysis libraries. These dependencies are not relicensed by this release. Consult upstream terms before redistributing dependency binaries or container images. This inventory is not a comprehensive transitive-license audit. Historical protocols and evidence are retained as records, not instructions to publish private files.

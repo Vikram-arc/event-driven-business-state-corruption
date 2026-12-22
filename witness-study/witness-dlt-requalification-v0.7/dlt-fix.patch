@@ -1,0 +1,77 @@
+diff --git a/common-messaging/src/main/java/dev/argontechs/ordersaga/messaging/KafkaErrorConfig.java b/common-messaging/src/main/java/dev/argontechs/ordersaga/messaging/KafkaErrorConfig.java
+--- a/common-messaging/src/main/java/dev/argontechs/ordersaga/messaging/KafkaErrorConfig.java
++++ b/common-messaging/src/main/java/dev/argontechs/ordersaga/messaging/KafkaErrorConfig.java
+@@ -37,15 +37,8 @@
+         var bytesTemplate = new KafkaTemplate<>(new DefaultKafkaProducerFactory<>(
+                 producerProps, new StringSerializer(), new ByteArraySerializer()));
+ 
+-        Map<String, Object> avroProps = new HashMap<>(producerProps);
+-        avroProps.put("schema.registry.url", registryUrl);
+-        avroProps.put("value.subject.name.strategy",
+-                "io.confluent.kafka.serializers.subject.RecordNameStrategy");
+-        var avroSerializer = new KafkaAvroSerializer();
+-        avroSerializer.configure(avroProps, false);
+-
+-        var avroTemplate = new KafkaTemplate<>(new DefaultKafkaProducerFactory<>(
+-                producerProps, new StringSerializer(), avroSerializer));
++        var avroTemplate = new KafkaTemplate<>(
++                avroDltProducerFactory(producerProps, registryUrl));
+ 
+         var templates = new LinkedHashMap<Class<?>, KafkaOperations<?, ?>>();
+         templates.put(byte[].class, bytesTemplate);   // deserialization poison → raw bytes
+@@ -58,6 +51,23 @@
+         backOff.setInitialInterval(500);
+         backOff.setMultiplier(2.0);
+         return new DefaultErrorHandler(countingRecoverer(dlqRecoverer, registry, group), backOff);
++    }
++
++    static DefaultKafkaProducerFactory<String, Object>
++            avroDltProducerFactory(
++                    Map<String, Object> producerProps,
++                    String registryUrl) {
++
++        Map<String, Object> avroProps = new HashMap<>(producerProps);
++        avroProps.put("schema.registry.url", registryUrl);
++        avroProps.put("value.subject.name.strategy",
++                "io.confluent.kafka.serializers.subject.RecordNameStrategy");
++
++        var serializer = new KafkaAvroSerializer();
++        serializer.configure(avroProps, false);
++
++        return new DefaultKafkaProducerFactory<>(
++                avroProps, new StringSerializer(), serializer);
+     }
+ 
+     /**
+diff --git a/common-messaging/src/test/java/dev/argontechs/ordersaga/messaging/KafkaErrorConfigTest.java b/common-messaging/src/test/java/dev/argontechs/ordersaga/messaging/KafkaErrorConfigTest.java
+--- a/common-messaging/src/test/java/dev/argontechs/ordersaga/messaging/KafkaErrorConfigTest.java
++++ b/common-messaging/src/test/java/dev/argontechs/ordersaga/messaging/KafkaErrorConfigTest.java
+@@ -13,6 +13,28 @@
+ import static org.mockito.Mockito.verify;
+ 
+ class KafkaErrorConfigTest {
++
++    @Test
++    void avroDltFactoryRetainsSchemaRegistryConfiguration() {
++        var base = java.util.Map.<String, Object>of(
++                "bootstrap.servers", "localhost:9092");
++
++        var factory = KafkaErrorConfig.avroDltProducerFactory(
++                base, "http://localhost:8085");
++
++        try {
++            assertThat(factory.getConfigurationProperties())
++                    .containsEntry("bootstrap.servers", "localhost:9092")
++                    .containsEntry("schema.registry.url", "http://localhost:8085")
++                    .containsEntry("value.subject.name.strategy",
++                        "io.confluent.kafka.serializers.subject.RecordNameStrategy");
++
++            assertThat(base).doesNotContainKey("schema.registry.url");
++        } finally {
++            factory.destroy();
++        }
++    }
++
+ 
+     @Test
+     void countingRecovererDelegatesToDlqRecovererThenIncrementsCounter() {

@@ -1,0 +1,1170 @@
+{
+  "python_version": "3.13.2 (main, Feb  4 2025, 14:51:09) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "dependencies": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "statsmodels": "0.15.0"
+  },
+  "protocol_documents": {
+    "formal-methodology-v1.0.md": "# Formal Experimental Methodology\n\n## Research title\n\nDetecting Silent Business-State Corruption in\nEvent-Driven E-Commerce Microservices:\nAn Empirical Study\n\n## Target publication\n\nIEEE Access\n\n## Research questions\n\nRQ1: Under what failure conditions does business-state\ncorruption remain undetected by conventional operational\nmonitoring?\n\nRQ2: How effectively do state-based, event-based,\ncombined, and intent-aware verification detect\nbusiness-state corruption?\n\nRQ3: What are the limitations and evidence-processing\ncosts associated with these verification approaches?\n\n## Experimental design\n\n- Controlled experimental study.\n- Randomized complete-block design.\n- 60 blocks.\n- Nine scenarios per block.\n- 540 scheduled target transactions.\n- Five detector evaluations per target transaction.\n- 2,700 paired detector evaluations.\n- Random seed: 20261217.\n- Matched workload parameters within each block.\n- Variable workload parameters across blocks.\n- Sequential transaction execution.\n- Pilot and readiness experiments excluded from\n  formal statistical analysis.\n\n## Experimental scenarios\n\nPAY-00: Correct payment workflow.\nPAY-01: Incorrect persisted order total.\nPAY-02: Propagated incorrect unit price.\nPAY-03: Incorrect recorded payment amount.\nINV-01: Incorrect inventory reservation quantity.\nINV-02: Propagated incorrect order quantity.\nCMP-01: Missing inventory compensation.\nCTRL-01: Legitimate shipment-failure cancellation.\nCTRL-02: Legitimate asynchronous processing delay.\n\n## Detector configurations\n\nD1: Conventional operational monitoring.\nD2: Persisted business-state verification.\nD3: Business-event verification.\nD4: Combined state and event verification.\nD5: Intent-aware state and event verification.\n\nAll detectors evaluate evidence associated with the\nsame target transaction.\n\nDetector implementations must not consume fault\nactivation markers, scenario labels, or oracle verdicts\nas detection inputs.\n\n## Workload parameters\n\nProduct: P100.\nQuantity: 2 through 5.\nUnit price: USD 10.00 through 200.00.\nMonetary fault delta: USD 1, 5, 10, or 25.\nQuantity fault delta: 1 or 2 units.\n\nParameters are generated before formal execution\nand preserved in the frozen schedule.\n\n## Observation policy\n\nEarly observation: 15 seconds.\nFinal observation deadline: 60 seconds.\n\nThe delayed-processing control evaluates whether\nthe observation policy appropriately defers premature\nsemantic judgments.\n\nEarly observation does not constitute a complete\nearly detector-performance evaluation.\n\n## Ground truth\n\nGround truth is determined using the independently\nimplemented business oracle.\n\nOracle inputs include original transaction intent,\nexpected workflow contract, persisted state,\nbusiness events, and inventory evidence when\nstock isolation is verified.\n\nOracle verdicts:\n\n- CORRECT\n- CORRUPTED\n- INCONCLUSIVE\n\nFault configuration or activation alone does not\nestablish actual business-state corruption.\n\nThe oracle and intent-aware detector share some\nevidence and business assumptions. This limitation\nmust be disclosed in the manuscript.\n\n## Detector outcomes\n\n- ALERT\n- NO_ALERT\n- INCONCLUSIVE\n\nSilent corruption relative to D1 is defined as\noracle-confirmed corruption with an eligible\nD1 NO_ALERT verdict.\n\nMissing operational evidence must not be interpreted\nas evidence of normal operation.\n\n## Execution validity\n\nExecution validity is determined independently\nof detector correctness.\n\nAll attempted experiments must be retained.\n\nUnexpected detector verdicts, oracle verdicts,\nor unresolved fault activation must not trigger\nselective transaction retries.\n\nInvalid executions and unresolved outcomes must\nbe reported separately.\n\n## Infrastructure policy\n\n- Initial P100 inventory target: 4000 units.\n- Inventory modification documented before execution.\n- No planned inventory changes during the campaign.\n- Minimum available disk space: 20 GiB.\n- Approximate aggregate container memory threshold: 80%.\n- Application revision and configuration verification.\n- Infrastructure preflight before every block.\n- Evidence checksum verification after every trial.\n- Maintenance restricted to transaction boundaries.\n- All infrastructure maintenance documented.\n\n## Interruption policy\n\nPreviously completed and verified transactions\nmust not be repeated.\n\nUnattempted transactions may be executed following\nsuccessful recovery validation.\n\nUnresolved submissions, failed restoration,\nor evidence-integrity failures require manual review.\n\nNo automatic replacement of invalid attempts.\n\n## Reproducibility\n\nPreserve the application revision, research source\nchecksums, workload schedule, runtime configuration,\ntransaction intent, raw evidence, detector results,\noracle results, and execution validity records.\n\nRetain SHA-256 evidence manifests.\n\nFormal analysis eligibility is assigned only after\ncampaign-level reconciliation.\n\n## Scope limitations\n\n- Single controlled e-commerce testbed.\n- Artificially injected fault mechanisms.\n- One product and bounded workload parameters.\n- Simulated payment authorization.\n- No independent external financial settlement ledger.\n- Shared assumptions between oracle and detectors.\n- Offline evaluation costs rather than production\n  runtime overhead.\n- No claim of universal detection effectiveness.\n\n",
+    "statistical-analysis-plan-v1.0.md": "# Statistical Analysis Plan\n\n## Analysis population\n\nThe formal campaign contains 540 scheduled target\ntransactions across 60 randomized complete blocks.\n\nAll attempts will be reconciled and reported.\n\nPilot, readiness, and warmup transactions are\nexcluded from formal detector-performance estimates.\n\nThe target transaction is the paired evaluation unit.\nThe randomized block is the clustering unit.\n\n## Hypotheses\n\nH1:\nCombined state and event verification provides\ngreater corruption-detection coverage than\nconventional operational monitoring.\n\nPrimary comparison: D4 versus D1.\n\nH2:\nPropagated corruption can remain internally\nconsistent and evade verification based solely\non persisted state and business events.\n\nEvaluation: scenario-specific detection coverage\nfor PAY-02 and INV-02.\n\nH3:\nIntent-aware verification provides incremental\ncorruption-detection coverage over combined\nstate and event verification.\n\nPrimary comparison: D5 versus D4.\n\nH4:\nThe observation policy defers semantic judgments\nduring legitimate asynchronous processing.\n\nEvaluation: CTRL-02 early and final observations.\n\nH5:\nDetector configurations differ in evidence\nrequirements and offline evaluation costs.\n\nEvaluation: serialized evidence size and offline\nwall-clock and CPU evaluation time.\n\n## Primary outcomes\n\nCorruption-detection coverage.\nPaired absolute difference in detection coverage.\n\nFor oracle-confirmed corrupted transactions:\n\nTP = ALERT\nFN = NO_ALERT\nUc = INCONCLUSIVE or unavailable detector verdict\n\nConclusive recall = TP / (TP + FN)\n\nConservative detection coverage =\nTP / (TP + FN + Uc)\n\nThe conservative measure is the primary\ndetection-coverage outcome.\n\n## Secondary outcomes\n\nFor oracle-confirmed correct transactions:\n\nFP = ALERT\nTN = NO_ALERT\nUn = INCONCLUSIVE or unavailable detector verdict\n\nConclusive false-positive rate =\nFP / (FP + TN)\n\nObserved false-alert proportion =\nFP / (FP + TN + Un)\n\nConservative false-alert upper proportion =\n(FP + Un) / (FP + TN + Un)\n\nReport unresolved outcomes separately.\n\nReport specificity, precision, and accuracy\nfor conclusive evaluations with denominators.\n\nReport detector evidence completeness and\ninconclusive rates independently.\n\nUndefined metrics must be reported as undefined,\nnot replaced with zero.\n\n## Primary comparisons\n\n1. D4 versus D1.\n2. D5 versus D4.\n\nComparisons are paired using the same transactions.\n\nReport absolute differences in percentage points.\n\n## Statistical uncertainty\n\nUse block-level bootstrap resampling to preserve\nwithin-block detector pairing and workload dependence.\n\nUse 10000 bootstrap replicates.\n\nBootstrap random seed: 20261218.\n\nReport two-sided 95 percent percentile confidence\nintervals for paired coverage differences.\n\nReport degenerate bootstrap intervals explicitly.\n\nThe block bootstrap assumes sufficiently independent\nblocks. Sequential execution and shared infrastructure\nmay violate this assumption.\n\n## Hypothesis testing\n\nUse a paired block-level permutation or sign-flip\ntest for primary coverage differences, subject to\nthe relevant exchangeability assumptions.\n\nUse exact enumeration when feasible, otherwise\n100000 Monte Carlo permutations.\n\nPermutation random seed: 20261219.\n\nApply Holm correction across the two primary\nhypothesis tests.\n\nSignificance threshold: adjusted p < 0.05.\n\nIf test assumptions are not defensible, report\ndescriptive effect sizes and uncertainty without\nunsupported significance claims.\n\nOther detector comparisons are secondary\nor exploratory.\n\n## Sample-size rationale\n\nSixty blocks provide 60 scheduled observations\nper scenario across diverse workload profiles.\n\nFor 60 independent Bernoulli observations with\nzero failures, the exact one-sided 95 percent\nupper failure-probability bound is approximately\n4.87 percent.\n\nThis is a conditional precision rationale,\nnot a guaranteed confidence bound for dependent\nexperimental observations.\n\nThe study is a fixed-budget controlled evaluation,\nnot a formally powered confirmatory trial.\n\nNo sample-size adjustment based on observed\nformal detector performance is permitted.\n\n## Missing and invalid observations\n\nRetain all attempted transactions.\n\nExclude invalid executions from ground-truth-based\nperformance estimates and report exclusion reasons.\n\nReport unresolved oracle outcomes separately.\n\nDo not exclude otherwise valid transactions solely\nbecause fault activation is unresolved.\n\nInclude unresolved detector outcomes in conservative\ndetection-coverage denominators.\n\nDo not automatically replace invalid executions.\n\n## Scenario-specific analysis\n\nReport all nine scenarios individually.\n\nReport assigned fault scenario, observed activation,\nactual oracle outcome, and detector verdict separately.\n\nDo not assume that every fault assignment\nproduces actual corruption.\n\n## Cost analysis\n\nReport median, interquartile range, and 95th\npercentile for offline evaluation time.\n\nReport serialized detector evidence size.\n\nDistinguish full Kafka collection size from\ntarget-transaction event size.\n\nDo not interpret offline evaluation time as\nproduction detection latency or runtime overhead.\n\n## Reporting policy\n\nReport results regardless of whether hypotheses\nare supported.\n\nDo not claim novelty, statistical significance,\nor generalizability beyond the available evidence.\n\n"
+  },
+  "readiness_evidence_files": [
+    "SHA256SUMS",
+    "activation-logs-inventory-service.json",
+    "activation-logs-order-service.json",
+    "activation-logs-payment-service.json",
+    "configuration-verification.json",
+    "container-continuity.json",
+    "environment-before.json",
+    "evaluation-summary-v3.json",
+    "fault-activation.json",
+    "fault-config.yml",
+    "final-summary.json",
+    "formal-collection-summary.json",
+    "image-provenance.json",
+    "isolation-after.json",
+    "isolation-before.json",
+    "kafka-integrity.json",
+    "lifecycle.jsonl",
+    "live-observation.json",
+    "metric-coverage-attempts.json",
+    "operational-after.json",
+    "operational-before.json",
+    "quiet-window-after.json",
+    "quiet-window-before.json",
+    "quiet-window-validation.json",
+    "restoration.json",
+    "services-after-collection.json",
+    "services-before-submission.json",
+    "state-ef48348f-eaa6-4e18-94e5-020172ef8b8e.json",
+    "stock-after.json",
+    "stock-before.json",
+    "stock-isolation.json",
+    "trace-ef48348f-eaa6-4e18-94e5-020172ef8b8e.json",
+    "trial-manifest.json",
+    "warmup-intent.json",
+    "warmup-response.json",
+    "warmup-summary.json"
+  ],
+  "campaign_schemas": {
+    "campaign-manifest.json": {
+      "schedule_version": "str",
+      "campaign_id": "str",
+      "created_at": "str",
+      "phase": "str",
+      "status": "str",
+      "execution_authorized": "bool",
+      "application_revision": "str",
+      "random_seed": "int",
+      "design": "str",
+      "blocks": "int",
+      "trials_per_block": "int",
+      "total_trials": "int",
+      "schedule_sha256": "str",
+      "schedule": {
+        "type": "array",
+        "item_schema": {
+          "trial_number": "int",
+          "block": "int",
+          "position": "int",
+          "scenario": "str",
+          "quantity": "int",
+          "unit_price": "str",
+          "monetary_delta": "str",
+          "quantity_delta": "int"
+        }
+      },
+      "authorized_at": "str",
+      "protocol_sha256": "str",
+      "preparation_sha256": {
+        "preparation/environment-before.json": "str",
+        "preparation/full-campaign-preflight.json": "str",
+        "preparation/inventory-change-intent.json": "str",
+        "preparation/inventory-initialization.json": "str",
+        "preparation/jaeger-maintenance-intent.json": "str",
+        "preparation/jaeger-maintenance-result.json": "str"
+      },
+      "authorization_preflight": {
+        "preflight_version": "str",
+        "recorded_at": "str",
+        "passed": "bool",
+        "failures": {
+          "type": "array",
+          "item_schema": null
+        },
+        "scheduled_trials": "int",
+        "stock_required": "int",
+        "stock_available": "int",
+        "available_disk_gib": "float",
+        "memory": {
+          "containers": {
+            "type": "array",
+            "item_schema": {
+              "name": "str",
+              "memory_usage": "str",
+              "memory_percent": "float"
+            }
+          },
+          "aggregate_memory_percent": "float"
+        },
+        "environment": {
+          "recorded_at": "str",
+          "git": {
+            "revision": "str",
+            "working_tree_clean": "bool",
+            "working_tree_status": "str"
+          },
+          "health": {
+            "order-service": {
+              "status": "str"
+            },
+            "payment-service": {
+              "status": "str"
+            },
+            "inventory-service": {
+              "status": "str"
+            },
+            "shipping-service": {
+              "status": "str"
+            },
+            "order-view-service": {
+              "status": "str"
+            }
+          },
+          "stock": {
+            "P200": "int",
+            "P100": "int"
+          },
+          "research_configuration": {
+            "order-service": "NoneType",
+            "payment-service": "NoneType",
+            "inventory-service": "NoneType",
+            "shipping-service": "NoneType",
+            "order-view-service": "NoneType"
+          }
+        }
+      }
+    },
+    "frozen-protocol.json": {
+      "protocol_version": "str",
+      "campaign_id": "str",
+      "frozen_at": "str",
+      "status": "str",
+      "research_title": "str",
+      "application_revision": "str",
+      "schedule_sha256": "str",
+      "random_seed": "int",
+      "blocks": "int",
+      "trials_per_block": "int",
+      "total_trials": "int",
+      "detectors": {
+        "type": "array",
+        "item_schema": "str"
+      },
+      "scenario_counts": {
+        "INV-02": "int",
+        "CMP-01": "int",
+        "CTRL-01": "int",
+        "PAY-02": "int",
+        "CTRL-02": "int",
+        "PAY-01": "int",
+        "PAY-03": "int",
+        "INV-01": "int",
+        "PAY-00": "int"
+      },
+      "protocol_documents": {
+        "protocol/formal-methodology-v1.0.md": "str",
+        "protocol/statistical-analysis-plan-v1.0.md": "str"
+      },
+      "implementation_sha256": {
+        "experiments/campaign_preflight.py": "str",
+        "experiments/campaign_recovery.py": "str",
+        "experiments/collect_kafka.py": "str",
+        "experiments/collect_operational.py": "str",
+        "experiments/collect_state.py": "str",
+        "experiments/collect_trace.py": "str",
+        "experiments/detector_eligibility.py": "str",
+        "experiments/environment.py": "str",
+        "experiments/evaluation.py": "str",
+        "experiments/evaluation_cost.py": "str",
+        "experiments/evaluation_v2.py": "str",
+        "experiments/evaluation_v3.py": "str",
+        "experiments/evidence_gate.py": "str",
+        "experiments/evidence_loading.py": "str",
+        "experiments/evidence_quality.py": "str",
+        "experiments/fault_activation.py": "str",
+        "experiments/formal_collection.py": "str",
+        "experiments/formal_validity.py": "str",
+        "experiments/freeze_protocol.py": "str",
+        "experiments/generate_formal_schedule.py": "str",
+        "experiments/kafka_integrity.py": "str",
+        "experiments/lifecycle.py": "str",
+        "experiments/live_evaluation_v3.py": "str",
+        "experiments/live_observation.py": "str",
+        "experiments/observation.py": "str",
+        "experiments/replay_campaign_v3.py": "str",
+        "experiments/replay_final_v3.py": "str",
+        "experiments/replay_v3.py": "str",
+        "experiments/run_formal.py": "str",
+        "experiments/run_pilot.py": "str",
+        "experiments/run_trial.py": "str",
+        "experiments/run_trial_v2.py": "str",
+        "experiments/run_trial_v3.py": "str",
+        "experiments/stock_isolation.py": "str",
+        "experiments/submission.py": "str",
+        "experiments/validate_detectors.py": "str",
+        "experiments/validate_detectors_v2.py": "str",
+        "experiments/warmup.py": "str",
+        "detectors/combined_detector.py": "str",
+        "detectors/common.py": "str",
+        "detectors/compare_payment.py": "str",
+        "detectors/event_detector.py": "str",
+        "detectors/intent_detector.py": "str",
+        "detectors/intent_payment.py": "str",
+        "detectors/operational.py": "str",
+        "detectors/operational_combined.py": "str",
+        "detectors/state_detector.py": "str",
+        "oracle/business_contracts.py": "str",
+        "oracle/business_oracle.py": "str",
+        "oracle/payment_oracle.py": "str",
+        "workloads/submit_order.py": "str",
+        "tests/test_activation_source_attribution.py": "str",
+        "tests/test_business_contracts.py": "str",
+        "tests/test_business_oracle.py": "str",
+        "tests/test_campaign_recovery.py": "str",
+        "tests/test_combined_detectors.py": "str",
+        "tests/test_detector_common.py": "str",
+        "tests/test_detector_eligibility.py": "str",
+        "tests/test_evaluation_v3.py": "str",
+        "tests/test_evidence_loading.py": "str",
+        "tests/test_evidence_quality.py": "str",
+        "tests/test_executor_restoration.py": "str",
+        "tests/test_fault_activation.py": "str",
+        "tests/test_formal_campaign.py": "str",
+        "tests/test_formal_collection.py": "str",
+        "tests/test_formal_fault_configuration.py": "str",
+        "tests/test_formal_provenance.py": "str",
+        "tests/test_formal_validity.py": "str",
+        "tests/test_kafka_integrity.py": "str",
+        "tests/test_lifecycle.py": "str",
+        "tests/test_live_observation.py": "str",
+        "tests/test_observation.py": "str",
+        "tests/test_oracle_robustness.py": "str",
+        "tests/test_partial_evidence.py": "str",
+        "tests/test_semantic_baselines.py": "str",
+        "tests/test_stock_isolation.py": "str",
+        "tests/test_submission.py": "str",
+        "tests/test_v3_missing_event_evidence.py": "str",
+        "requirements-lock.txt": "str",
+        "protocol/formal-methodology-v1.0.md": "str",
+        "protocol/statistical-analysis-plan-v1.0.md": "str"
+      },
+      "initial_inventory_target": "int",
+      "observation_policy": {
+        "early_seconds": "int",
+        "final_seconds": "int"
+      },
+      "infrastructure_policy": {
+        "minimum_free_disk_gib": "int",
+        "aggregate_memory_pause_percent": "int",
+        "automatic_transaction_retries": "bool",
+        "outcome_based_stopping": "bool"
+      },
+      "runtime": {
+        "python": "str",
+        "platform": "str",
+        "architecture": "str",
+        "installed_packages": {
+          "type": "array",
+          "item_schema": "str"
+        }
+      },
+      "environment_at_freeze": {
+        "recorded_at": "str",
+        "git": {
+          "revision": "str",
+          "working_tree_clean": "bool",
+          "working_tree_status": "str"
+        },
+        "health": {
+          "order-service": {
+            "status": "str"
+          },
+          "payment-service": {
+            "status": "str"
+          },
+          "inventory-service": {
+            "status": "str"
+          },
+          "shipping-service": {
+            "status": "str"
+          },
+          "order-view-service": {
+            "status": "str"
+          }
+        },
+        "stock": {
+          "P200": "int",
+          "P100": "int"
+        },
+        "research_configuration": {
+          "order-service": "NoneType",
+          "payment-service": "NoneType",
+          "inventory-service": "NoneType",
+          "shipping-service": "NoneType",
+          "order-view-service": "NoneType"
+        }
+      },
+      "pilot_results_excluded": "bool",
+      "readiness_results_excluded": "bool"
+    },
+    "block-001/block-summary.json": {
+      "block": "int",
+      "protocol_sha256": "str",
+      "scheduled_trials": "int",
+      "attempted_trials": "int",
+      "block_completed": "bool",
+      "records": {
+        "type": "array",
+        "item_schema": {
+          "trial_number": "int",
+          "block": "int",
+          "position": "int",
+          "scenario": "str",
+          "quantity": "int",
+          "unit_price": "str",
+          "monetary_delta": "str",
+          "quantity_delta": "int",
+          "run_ids": {
+            "type": "array",
+            "item_schema": "str"
+          },
+          "exit_code": "int",
+          "error": "NoneType",
+          "pause_reasons": {
+            "type": "array",
+            "item_schema": null
+          },
+          "continue_campaign": "bool",
+          "integrity": {
+            "verified": "bool",
+            "manifest_sha256": "str",
+            "files_verified": "int"
+          },
+          "final_summary": {
+            "executor_version": "str",
+            "run_id": "str",
+            "scenario": "str",
+            "phase": "str",
+            "parameters": {
+              "quantity": "int",
+              "unit_price": "str",
+              "monetary_delta": "str",
+              "quantity_delta": "int",
+              "application_revision": "str"
+            },
+            "order_id": "str",
+            "submission_outcome": "str",
+            "fault_activation": "str",
+            "activation_details": {
+              "activation_version": "str",
+              "source_attribution_available": "bool",
+              "scenario": "str",
+              "order_id": "str",
+              "collection_complete": "bool",
+              "records": {
+                "type": "array",
+                "item_schema": {
+                  "scenario": "str",
+                  "order_id": "str",
+                  "field": "str",
+                  "before": "str",
+                  "after": "str",
+                  "service": "str"
+                }
+              },
+              "matching_records": {
+                "type": "array",
+                "item_schema": {
+                  "scenario": "str",
+                  "order_id": "str",
+                  "field": "str",
+                  "before": "str",
+                  "after": "str",
+                  "service": "str"
+                }
+              },
+              "unexpected_records": {
+                "type": "array",
+                "item_schema": null
+              },
+              "status": "str",
+              "collection_errors": {
+                "type": "array",
+                "item_schema": null
+              },
+              "log_history_completeness_verified": "bool"
+            },
+            "stock_isolation": {
+              "isolation_version": "str",
+              "verified": "bool",
+              "target_order_id": "str",
+              "new_orders": {
+                "type": "array",
+                "item_schema": "str"
+              },
+              "removed_orders": {
+                "type": "array",
+                "item_schema": null
+              },
+              "changed_orders": {
+                "type": "array",
+                "item_schema": null
+              },
+              "pending_before": {
+                "type": "array",
+                "item_schema": null
+              },
+              "unrelated_reservations_unchanged": "bool",
+              "reasons": {
+                "type": "array",
+                "item_schema": null
+              },
+              "scope": "str"
+            },
+            "collection": {
+              "collection_version": "str",
+              "collectors": {
+                "operational": {
+                  "status": "str",
+                  "error": "NoneType",
+                  "elapsed_seconds": "float"
+                },
+                "state": {
+                  "status": "str",
+                  "error": "NoneType",
+                  "elapsed_seconds": "float"
+                },
+                "events": {
+                  "status": "str",
+                  "error": "NoneType",
+                  "elapsed_seconds": "float"
+                },
+                "trace": {
+                  "status": "str",
+                  "error": "NoneType",
+                  "elapsed_seconds": "float"
+                }
+              },
+              "all_collectors_completed": "bool"
+            },
+            "evaluation": {
+              "adapter_version": "str",
+              "kafka_integrity": {
+                "integrity_version": "str",
+                "verified": "bool",
+                "record_count": "int",
+                "reported_record_count": "int",
+                "partition_count": "int",
+                "duplicate_offsets": "int",
+                "payload_hash_mismatches": "int",
+                "offset_gaps": "int",
+                "reasons": {
+                  "type": "array",
+                  "item_schema": null
+                }
+              },
+              "run_id": "str",
+              "scenario": "str",
+              "order_id": "str",
+              "phase": "str",
+              "expected_outcome": "str",
+              "intent_provenance": {
+                "intent_ready": "bool",
+                "checks": {
+                  "preparation_journal_matches": "bool",
+                  "run_id_matches": "bool",
+                  "trial_id_matches": "bool",
+                  "customer_matches": "bool",
+                  "request_hash_matches": "bool",
+                  "submission_accepted": "bool",
+                  "http_status_matches": "bool",
+                  "order_id_matches": "bool"
+                }
+              },
+              "evidence_loading": {
+                "loader_version": "str",
+                "sources": {
+                  "intent": {
+                    "path": "str",
+                    "status": "str",
+                    "size_bytes": "int",
+                    "sha256": "str",
+                    "error": "NoneType",
+                    "load_elapsed_ns": "int"
+                  },
+                  "state": {
+                    "path": "str",
+                    "status": "str",
+                    "size_bytes": "int",
+                    "sha256": "str",
+                    "error": "NoneType",
+                    "load_elapsed_ns": "int"
+                  },
+                  "events": {
+                    "path": "str",
+                    "status": "str",
+                    "size_bytes": "int",
+                    "sha256": "str",
+                    "error": "NoneType",
+                    "load_elapsed_ns": "int"
+                  },
+                  "kafka_summary": {
+                    "path": "str",
+                    "status": "str",
+                    "size_bytes": "int",
+                    "sha256": "str",
+                    "error": "NoneType",
+                    "load_elapsed_ns": "int"
+                  },
+                  "kafka_boundaries": {
+                    "path": "str",
+                    "status": "str",
+                    "size_bytes": "int",
+                    "sha256": "str",
+                    "error": "NoneType",
+                    "load_elapsed_ns": "int"
+                  },
+                  "operational_before": {
+                    "path": "str",
+                    "status": "str",
+                    "size_bytes": "int",
+                    "sha256": "str",
+                    "error": "NoneType",
+                    "load_elapsed_ns": "int"
+                  },
+                  "operational_after": {
+                    "path": "str",
+                    "status": "str",
+                    "size_bytes": "int",
+                    "sha256": "str",
+                    "error": "NoneType",
+                    "load_elapsed_ns": "int"
+                  },
+                  "trace": {
+                    "path": "str",
+                    "status": "str",
+                    "size_bytes": "int",
+                    "sha256": "str",
+                    "error": "NoneType",
+                    "load_elapsed_ns": "int"
+                  },
+                  "stock_before": {
+                    "path": "str",
+                    "status": "str",
+                    "size_bytes": "int",
+                    "sha256": "str",
+                    "error": "NoneType",
+                    "load_elapsed_ns": "int"
+                  },
+                  "stock_after": {
+                    "path": "str",
+                    "status": "str",
+                    "size_bytes": "int",
+                    "sha256": "str",
+                    "error": "NoneType",
+                    "load_elapsed_ns": "int"
+                  }
+                },
+                "all_sources_loaded": "bool",
+                "total_loaded_bytes": "int"
+              },
+              "evidence_sizes": {
+                "D1": {
+                  "available_sources": {
+                    "type": "array",
+                    "item_schema": {
+                      "source": "str",
+                      "size_bytes": "int"
+                    }
+                  },
+                  "missing_sources": {
+                    "type": "array",
+                    "item_schema": null
+                  },
+                  "total_available_bytes": "int",
+                  "complete": "bool",
+                  "measurement_scope": "str"
+                },
+                "D2": {
+                  "available_sources": {
+                    "type": "array",
+                    "item_schema": {
+                      "source": "str",
+                      "size_bytes": "int"
+                    }
+                  },
+                  "missing_sources": {
+                    "type": "array",
+                    "item_schema": null
+                  },
+                  "total_available_bytes": "int",
+                  "complete": "bool",
+                  "measurement_scope": "str"
+                },
+                "D3": {
+                  "available_sources": {
+                    "type": "array",
+                    "item_schema": {
+                      "source": "str",
+                      "size_bytes": "int"
+                    }
+                  },
+                  "missing_sources": {
+                    "type": "array",
+                    "item_schema": null
+                  },
+                  "total_available_bytes": "int",
+                  "complete": "bool",
+                  "measurement_scope": "str"
+                },
+                "D4": {
+                  "available_sources": {
+                    "type": "array",
+                    "item_schema": {
+                      "source": "str",
+                      "size_bytes": "int"
+                    }
+                  },
+                  "missing_sources": {
+                    "type": "array",
+                    "item_schema": null
+                  },
+                  "total_available_bytes": "int",
+                  "complete": "bool",
+                  "measurement_scope": "str"
+                },
+                "D5": {
+                  "available_sources": {
+                    "type": "array",
+                    "item_schema": {
+                      "source": "str",
+                      "size_bytes": "int"
+                    }
+                  },
+                  "missing_sources": {
+                    "type": "array",
+                    "item_schema": null
+                  },
+                  "total_available_bytes": "int",
+                  "complete": "bool",
+                  "measurement_scope": "str"
+                }
+              },
+              "trace_correlation_error": "NoneType",
+              "target_event_count": "int",
+              "target_event_serialized_bytes": "int",
+              "stock_isolation_assumed": "bool",
+              "formal_analysis_eligible": "bool",
+              "evaluation_version": "str",
+              "evidence_quality": {
+                "gate_version": "str",
+                "order_id": "str",
+                "verdict": "str",
+                "state_ready": "bool",
+                "events_ready": "bool",
+                "state_gaps": {
+                  "type": "array",
+                  "item_schema": null
+                },
+                "event_gaps": {
+                  "type": "array",
+                  "item_schema": null
+                },
+                "reasons": {
+                  "type": "array",
+                  "item_schema": null
+                },
+                "record_counts": {
+                  "orders": "int",
+                  "order_items": "int",
+                  "payments": "int",
+                  "reservations": "int",
+                  "shipments": "int"
+                },
+                "event_counts": {
+                  "InventoryReserved": "int",
+                  "OrderCreated": "int",
+                  "PaymentAuthorized": "int",
+                  "OrderShipped": "int"
+                },
+                "scope": "str"
+              },
+              "evidence_readiness": {
+                "counters": "bool",
+                "traces": "bool",
+                "state": "bool",
+                "events": "bool",
+                "intent": "bool"
+              },
+              "operational_components": {
+                "counters": {
+                  "detector": "str",
+                  "verdict": "str",
+                  "alerts": {
+                    "type": "array",
+                    "item_schema": null
+                  },
+                  "coverage_gaps": {
+                    "type": "array",
+                    "item_schema": null
+                  },
+                  "observations": {
+                    "http_requests_increase": "str",
+                    "producer_errors_increase": "str",
+                    "listener_requests_increase": "str",
+                    "template_requests_increase": "str",
+                    "dlt_offset_increase": "int"
+                  },
+                  "scope": "str",
+                  "trace_error_check": "str"
+                },
+                "trace": {
+                  "order_id": "str",
+                  "trace_id": "str",
+                  "collected_at": "str",
+                  "span_count": "int",
+                  "services": {
+                    "type": "array",
+                    "item_schema": "str"
+                  },
+                  "missing_services": {
+                    "type": "array",
+                    "item_schema": null
+                  },
+                  "error_span_count": "int",
+                  "error_spans": {
+                    "type": "array",
+                    "item_schema": null
+                  },
+                  "verdict": "str",
+                  "raw_trace": {
+                    "data": {
+                      "type": "array",
+                      "item_schema": {
+                        "traceID": "str",
+                        "spans": {
+                          "type": "array",
+                          "item_schema": {
+                            "traceID": "str",
+                            "spanID": "str",
+                            "operationName": "str",
+                            "references": {
+                              "type": "array",
+                              "item_schema": {
+                                "refType": "str",
+                                "traceID": "str",
+                                "spanID": "str"
+                              }
+                            },
+                            "startTime": "int",
+                            "duration": "int",
+                            "tags": {
+                              "type": "array",
+                              "item_schema": {
+                                "key": "str",
+                                "type": "str",
+                                "value": "str"
+                              }
+                            },
+                            "logs": {
+                              "type": "array",
+                              "item_schema": null
+                            },
+                            "processID": "str",
+                            "warnings": {
+                              "type": "array",
+                              "item_schema": "str"
+                            }
+                          }
+                        },
+                        "processes": {
+                          "p1": {
+                            "serviceName": "str",
+                            "tags": {
+                              "type": "array",
+                              "item_schema": {
+                                "key": "str",
+                                "type": "str",
+                                "value": "str"
+                              }
+                            }
+                          },
+                          "p2": {
+                            "serviceName": "str",
+                            "tags": {
+                              "type": "array",
+                              "item_schema": {
+                                "key": "str",
+                                "type": "str",
+                                "value": "str"
+                              }
+                            }
+                          },
+                          "p3": {
+                            "serviceName": "str",
+                            "tags": {
+                              "type": "array",
+                              "item_schema": {
+                                "key": "str",
+                                "type": "str",
+                                "value": "str"
+                              }
+                            }
+                          },
+                          "p4": {
+                            "serviceName": "str",
+                            "tags": {
+                              "type": "array",
+                              "item_schema": {
+                                "key": "str",
+                                "type": "str",
+                                "value": "str"
+                              }
+                            }
+                          }
+                        },
+                        "warnings": "NoneType"
+                      }
+                    },
+                    "total": "int",
+                    "limit": "int",
+                    "offset": "int",
+                    "errors": "NoneType"
+                  }
+                }
+              },
+              "detector_results": {
+                "D1": {
+                  "detector": "str",
+                  "verdict": "str",
+                  "counter_verdict": "str",
+                  "trace_verdict": "str",
+                  "operational_alerts": {
+                    "type": "array",
+                    "item_schema": null
+                  },
+                  "coverage_gaps": {
+                    "type": "array",
+                    "item_schema": null
+                  },
+                  "trace_error_count": "int",
+                  "missing_trace_services": {
+                    "type": "array",
+                    "item_schema": null
+                  },
+                  "scope": "str"
+                },
+                "D2": {
+                  "detector": "str",
+                  "detector_version": "str",
+                  "verdict": "str",
+                  "counts": {
+                    "PASS": "int",
+                    "FAIL": "int",
+                    "UNKNOWN": "int"
+                  },
+                  "checks": {
+                    "type": "array",
+                    "item_schema": {
+                      "id": "str",
+                      "expected": "int",
+                      "observed": "int",
+                      "verdict": "str"
+                    }
+                  }
+                },
+                "D3": {
+                  "detector": "str",
+                  "detector_version": "str",
+                  "verdict": "str",
+                  "counts": {
+                    "PASS": "int",
+                    "FAIL": "int",
+                    "UNKNOWN": "int"
+                  },
+                  "checks": {
+                    "type": "array",
+                    "item_schema": {
+                      "id": "str",
+                      "expected": "int",
+                      "observed": "int",
+                      "verdict": "str"
+                    }
+                  },
+                  "inferred_outcome": "str"
+                },
+                "D4": {
+                  "detector": "str",
+                  "detector_version": "str",
+                  "verdict": "str",
+                  "counts": {
+                    "PASS": "int",
+                    "FAIL": "int",
+                    "UNKNOWN": "int"
+                  },
+                  "checks": {
+                    "type": "array",
+                    "item_schema": {
+                      "id": "str",
+                      "expected": "int",
+                      "observed": "int",
+                      "verdict": "str"
+                    }
+                  },
+                  "inferred_outcome": "str"
+                },
+                "D5": {
+                  "detector": "str",
+                  "detector_version": "str",
+                  "verdict": "str",
+                  "counts": {
+                    "PASS": "int",
+                    "FAIL": "int",
+                    "UNKNOWN": "int"
+                  },
+                  "checks": {
+                    "type": "array",
+                    "item_schema": {
+                      "id": "str",
+                      "expected": "int",
+                      "observed": "int",
+                      "verdict": "str"
+                    }
+                  }
+                }
+              },
+              "detector_eligibility": {
+                "D1": {
+                  "detector": "str",
+                  "eligibility_version": "str",
+                  "classification": "str",
+                  "required_evidence": {
+                    "type": "array",
+                    "item_schema": "str"
+                  },
+                  "available_evidence": {
+                    "type": "array",
+                    "item_schema": "str"
+                  },
+                  "missing_evidence": {
+                    "type": "array",
+                    "item_schema": null
+                  },
+                  "final_evaluation_due": "bool",
+                  "reported_verdict": "str",
+                  "effective_verdict": "str",
+                  "policy_violation": "bool",
+                  "complete_evidence_eligible": "bool"
+                },
+                "D2": {
+                  "detector": "str",
+                  "eligibility_version": "str",
+                  "classification": "str",
+                  "required_evidence": {
+                    "type": "array",
+                    "item_schema": "str"
+                  },
+                  "available_evidence": {
+                    "type": "array",
+                    "item_schema": "str"
+                  },
+                  "missing_evidence": {
+                    "type": "array",
+                    "item_schema": null
+                  },
+                  "final_evaluation_due": "bool",
+                  "reported_verdict": "str",
+                  "effective_verdict": "str",
+                  "policy_violation": "bool",
+                  "complete_evidence_eligible": "bool"
+                },
+                "D3": {
+                  "detector": "str",
+                  "eligibility_version": "str",
+                  "classification": "str",
+                  "required_evidence": {
+                    "type": "array",
+                    "item_schema": "str"
+                  },
+                  "available_evidence": {
+                    "type": "array",
+                    "item_schema": "str"
+                  },
+                  "missing_evidence": {
+                    "type": "array",
+                    "item_schema": null
+                  },
+                  "final_evaluation_due": "bool",
+                  "reported_verdict": "str",
+                  "effective_verdict": "str",
+                  "policy_violation": "bool",
+                  "complete_evidence_eligible": "bool"
+                },
+                "D4": {
+                  "detector": "str",
+                  "eligibility_version": "str",
+                  "classification": "str",
+                  "required_evidence": {
+                    "type": "array",
+                    "item_schema": "str"
+                  },
+                  "available_evidence": {
+                    "type": "array",
+                    "item_schema": "str"
+                  },
+                  "missing_evidence": {
+                    "type": "array",
+                    "item_schema": null
+                  },
+                  "final_evaluation_due": "bool",
+                  "reported_verdict": "str",
+                  "effective_verdict": "str",
+                  "policy_violation": "bool",
+                  "complete_evidence_eligible": "bool"
+                },
+                "D5": {
+                  "detector": "str",
+                  "eligibility_version": "str",
+                  "classification": "str",
+                  "required_evidence": {
+                    "type": "array",
+                    "item_schema": "str"
+                  },
+                  "available_evidence": {
+                    "type": "array",
+                    "item_schema": "str"
+                  },
+                  "missing_evidence": {
+                    "type": "array",
+                    "item_schema": null
+                  },
+                  "final_evaluation_due": "bool",
+                  "reported_verdict": "str",
+                  "effective_verdict": "str",
+                  "policy_violation": "bool",
+                  "complete_evidence_eligible": "bool"
+                }
+              },
+              "detector_verdicts": {
+                "D1": "str",
+                "D2": "str",
+                "D3": "str",
+                "D4": "str",
+                "D5": "str"
+              },
+              "oracle": {
+                "oracle_version": "str",
+                "expected_outcome": "str",
+                "final_evaluation_due": "bool",
+                "verdict": "str",
+                "counts": {
+                  "PASS": "int",
+                  "FAIL": "int",
+                  "UNKNOWN": "int"
+                },
+                "checks": {
+                  "type": "array",
+                  "item_schema": {
+                    "id": "str",
+                    "description": "str",
+                    "expected": "int",
+                    "observed": "int",
+                    "verdict": "str"
+                  }
+                },
+                "scope": "str"
+              },
+              "oracle_verdict": "str",
+              "evaluation_costs": {
+                "D1_COUNTERS": {
+                  "wall_time_ns": "int",
+                  "cpu_time_ns": "int",
+                  "measurement_scope": "str"
+                },
+                "D1_COMBINATION": {
+                  "wall_time_ns": "int",
+                  "cpu_time_ns": "int",
+                  "measurement_scope": "str"
+                },
+                "D2": {
+                  "wall_time_ns": "int",
+                  "cpu_time_ns": "int",
+                  "measurement_scope": "str"
+                },
+                "D3": {
+                  "wall_time_ns": "int",
+                  "cpu_time_ns": "int",
+                  "measurement_scope": "str"
+                },
+                "D4": {
+                  "wall_time_ns": "int",
+                  "cpu_time_ns": "int",
+                  "measurement_scope": "str"
+                },
+                "D5": {
+                  "wall_time_ns": "int",
+                  "cpu_time_ns": "int",
+                  "measurement_scope": "str"
+                },
+                "ORACLE": {
+                  "wall_time_ns": "int",
+                  "cpu_time_ns": "int",
+                  "measurement_scope": "str"
+                }
+              },
+              "evaluation_errors": {},
+              "final_evaluation_due": "bool"
+            },
+            "validity": {
+              "classification_version": "str",
+              "inputs": {
+                "environment_valid": "bool",
+                "intent_verified": "bool",
+                "submission_outcome": "str",
+                "observation_completed": "bool",
+                "fault_activation": "str",
+                "oracle_verdict": "str",
+                "detector_evidence_complete": "bool",
+                "protocol_deviation": "bool"
+              },
+              "execution_valid": "bool",
+              "oracle_resolved": "bool",
+              "disposition": "str",
+              "flags": {
+                "type": "array",
+                "item_schema": null
+              },
+              "retain_attempt": "bool",
+              "ground_truth_eligible": "bool"
+            },
+            "execution_error": "NoneType",
+            "restoration_required": "bool",
+            "restoration_verified": "bool",
+            "readiness_execution_completed": "bool",
+            "formal_analysis_eligible": "bool"
+          },
+          "elapsed_seconds": "float",
+          "finished_at": "str",
+          "formal_analysis_eligible": "bool"
+        }
+      },
+      "finished_at": "str",
+      "formal_analysis_eligible": "bool"
+    }
+  }
+}
